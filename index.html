@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Florian Denis — Webdesigner & intégrateur WordPress</title>
-<meta name="description" content="Portfolio de Florian Denis, webdesigner et intégrateur WordPress basé à Vannes. Je conçois des sites dans Figma et je les intègre jusqu’à la mise en ligne.">
+<title>Création de sites internet à Vannes — Florian Denis</title>
+<meta name="description" content="Webdesigner et intégrateur web à Vannes : je conçois et je code votre site, puis je le mets en ligne. Page unique, site vitrine, refonte.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -22,9 +22,10 @@
   </div>
   <nav aria-label="Navigation principale">
     <ul class="liens">
-      <li><a class="pill" href="#projets">Projets</a></li>
-      <li><a class="pill" href="#competences">Compétences</a></li>
-      <li><a class="pill plein" href="#contact">Me contacter</a></li>
+      <li><a class="pill" href="#formules">Offres</a></li>
+      <li><a class="pill" href="#realisations">Réalisations</a></li>
+      <li><a class="pill recruteur" href="recruteur.html">Vous êtes recruteur ?</a></li>
+      <li><a class="pill plein" href="#devis">Devis gratuit</a></li>
     </ul>
   </nav>
 </header>
@@ -40,7 +41,13 @@
     <span data-l="H1 · ligne 3">je livre.</span>
   </h1>
   <div class="hero-bas">
-    <p class="intro" data-l="Paragraphe d’intro">Moi c’est <b>Florian</b>. Je conçois des sites dans Figma, puis je les monte dans WordPress jusqu’à la mise en ligne. Je sors d’un BUT MMI, je suis passé par l’agence, et je cherche une équipe à Vannes ou en télétravail.</p>
+    <div class="intro" data-l="Paragraphe d’intro">
+      <p>Moi c’est <b>Florian</b>, webdesigner et intégrateur web à Vannes. Je conçois et je code votre site, puis je le mets en ligne : un seul interlocuteur, de la première idée jusqu’au site publié.</p>
+      <div class="o-actions" style="margin-top:28px">
+        <a class="btn vert" href="#devis">Demander un devis →</a>
+        <a class="lien-souligne" href="#formules">Voir les formules</a>
+      </div>
+    </div>
     <div class="portrait-wrap">
       <!-- [IMAGE] Ton portrait — ratio 3:4, ex. 600 × 800 px -->
       <div class="media portrait" data-l="Image · portrait 3:4" data-label="Ton portrait — assets/portrait.jpg"><img src="assets/portrait.jpg" alt="Portrait de Florian Denis"></div>
@@ -51,16 +58,54 @@
 
 <!-- BANDEAUX CROISÉS -->
 <div class="bandeaux" aria-hidden="true" data-l="Bandeaux défilants">
-  <div class="bandeau b1"><span class="defile xl">Maquette · Structure · Intégration · Mise en ligne · Maquette · Structure · Intégration · Mise en ligne · Maquette · Structure · Intégration · Mise en ligne · Maquette · Structure · Intégration · Mise en ligne · </span></div>
-  <div class="bandeau b2"><span class="defile xl">UX · UI · Figma · WordPress · Divi · SEO · IA · UX · UI · Figma · WordPress · Divi · SEO · IA · UX · UI · Figma · WordPress · Divi · SEO · IA · UX · UI · Figma · WordPress · Divi · SEO · IA · </span></div>
+  <div class="bandeau b1"><span class="defile xl">Modules · Contenus · Code · Mise en ligne · Modules · Contenus · Code · Mise en ligne · Modules · Contenus · Code · Mise en ligne · Modules · Contenus · Code · Mise en ligne · </span></div>
+  <div class="bandeau b2"><span class="defile xl">Site vitrine · Page unique · Refonte · Mobile · SEO · Site vitrine · Page unique · Refonte · Mobile · SEO · Site vitrine · Page unique · Refonte · Mobile · SEO · Site vitrine · Page unique · Refonte · Mobile · SEO · </span></div>
 </div>
 
-<!-- PROJETS -->
-<section class="projets" id="projets">
+<!-- FORMULES -->
+<section class="o-section" id="formules" data-l="Formules">
+  <h2 class="xl">Trois <span class="accent">formules</span></h2>
+  <p>Des points de départ clairs. Chaque projet est différent : le devis s’adapte à ce dont vous avez vraiment besoin.</p>
+  <!-- [À COMPLÉTER] Remplace les [prix] par tes tarifs de départ -->
+  <ul class="formules">
+    <li class="formule apparait" style="--f:var(--blanc);--c:var(--vert);--r:-1deg" data-l="Carte offre">
+      <p class="pour">Pour un gîte, un artisan, un indépendant</p>
+      <h3 class="xl">Une page</h3>
+      <p class="prix">À partir de <span class="a-completer">[prix] €</span></p>
+      <ul><li>Une page unique, claire et rapide</li><li>Des modules choisis avec vous</li><li>Adaptée au mobile</li><li>Bases du référencement</li><li>Mise en ligne</li></ul>
+      <p class="exemple">Exemple : <a href="projet-kerglaz.html">Ker Glaz →</a></p>
+    </li>
+    <li class="formule apparait" style="--f:var(--vert);--c:var(--creme);--r:1deg" data-l="Carte offre">
+      <p class="pour">Pour présenter votre activité en détail</p>
+      <h3 class="xl">Site vitrine</h3>
+      <p class="prix">À partir de <span class="a-completer">[prix] €</span></p>
+      <ul><li>Plusieurs pages</li><li>Des modules choisis avec vous</li><li>Adapté au mobile</li><li>Bases du référencement</li><li>Mise en ligne</li></ul>
+      
+    </li>
+    <li class="formule apparait" style="--f:var(--blanc);--c:var(--vert);--r:-.5deg" data-l="Carte offre">
+      <p class="pour">Pour améliorer un site qui existe déjà</p>
+      <h3 class="xl">Refonte &amp; retouches</h3>
+      <p class="prix">À partir de <span class="a-completer">[prix] €</span></p>
+      <ul><li>Audit de votre site actuel</li><li>Nouvelle mise en page ou animations</li><li>Corrections de contenu</li><li>Sans tout reconstruire</li></ul>
+      <p class="exemple">Exemple : <a href="projet-e2c-limousin.html">E2C Limousin →</a></p>
+    </li>
+  </ul>
+</section>
+
+<!-- MÉTHODE -->
+<section class="o-section" id="methode" style="border-top:var(--bord)" data-l="Méthode · 4 étapes">
+  <h2 class="xl">Comment <span class="accent">je travaille</span></h2>
+  <p>Vous choisissez les blocs de votre site, je les assemble et je les remplis. Pas de surprise à la fin.</p>
+  <ol class="methode"><li class="apparait"><span class="xl">01</span><h3>Comprendre</h3><p>On échange sur votre activité, vos clients et ce que votre site doit faire.</p></li><li class="apparait"><span class="xl">02</span><h3>Choisir vos modules</h3><p>Je vous présente des modules (présentation, galerie, tarifs, avis, contact…) et vous choisissez ceux qui vous ressemblent.</p></li><li class="apparait"><span class="xl">03</span><h3>Construire</h3><p>Je code la page avec les modules choisis, puis j’y ajoute vos contenus. Je m’aide en partie de l’IA pour coder plus vite, ce qui me permet de livrer rapidement.</p></li><li class="apparait"><span class="xl">04</span><h3>Mettre en ligne</h3><p>Le site est publié, adapté à tous les écrans, avec de bonnes bases pour le référencement.</p></li></ol>
+</section>
+
+<!-- ÉTUDES DE CAS -->
+<section class="projets" id="realisations">
   <div class="titre-section">
-    <h2 class="xl" data-l="Titre de section">Mes <span class="accent">projets</span></h2>
-    <p>Projets perso, d’école et d’agence</p>
+    <h2 class="xl" data-l="Titre de section">Études <span class="accent">de cas</span></h2>
+    <p>Un site client, une évolution de site, une identité de marque</p>
   </div>
+  <!-- [IDÉE] Un vrai témoignage des propriétaires de Ker Glaz ferait beaucoup ici -->
   <a href="projet-kerglaz.html" class="bande apparait" style="--fond:#1E3F8A;--encre:#FFF6EA;--fond-media:#1E3F8A;--rot:-1deg;--contour:#0B1630" data-l="Projet 01 · texte + image">
     <div class="bande-texte">
       <div class="bande-haut">
@@ -99,43 +144,40 @@
   </a>
 </section>
 
-<!-- COMPÉTENCES -->
-<section class="competences" id="competences" data-l="Compétences · liste de tags">
-  <div class="conteneur">
-    <div class="entete">
-      <h2 class="xl">Ce que<br>je sais faire</h2>
-      <p>Les outils que j’utilise au quotidien, appris en formation puis en agence.</p>
-    </div>
-    <ul class="stickers">
-      <li class="sticker" style="--t:34px;--f:var(--vert);--c:var(--creme);--r:-3deg">Maîtrise des IA</li>
-      <li class="sticker" style="--t:26px;--f:var(--creme);--c:var(--vert);--r:2deg">Figma</li>
-      <li class="sticker" style="--t:30px;--f:var(--rouge);--c:var(--creme);--r:-1deg">WordPress · Divi</li>
-      <li class="sticker" style="--t:40px;--f:var(--creme);--c:var(--vert);--r:4deg">SEO</li>
-      <li class="sticker" style="--t:22px;--f:var(--vert);--c:var(--creme);--r:1deg">HTML / CSS</li>
-      <li class="sticker" style="--t:26px;--f:var(--creme);--c:var(--vert);--r:-2deg">UI / UX design</li>
-      <li class="sticker" style="--t:20px;--f:var(--creme);--c:var(--vert);--r:0deg">Prototypage</li>
-      <li class="sticker" style="--t:18px;--f:var(--vert);--c:var(--creme);--r:-4deg">Illustrator</li>
-      <li class="sticker" style="--t:18px;--f:var(--creme);--c:var(--vert);--r:1deg">Photoshop</li>
-      <li class="sticker" style="--t:22px;--f:var(--rouge);--c:var(--creme);--r:3deg">BUT MMI</li>
-      <li class="sticker" style="--t:20px;--f:var(--creme);--c:var(--vert);--r:-1deg">Expérience en agence</li>
-    </ul>
-  </div>
+<!-- FAQ -->
+<section class="o-section" style="border-top:var(--bord)" data-l="Questions fréquentes">
+  <h2 class="xl">Vos <span class="accent">questions</span></h2>
+  <div class="faq"><details><summary>Combien de temps faut-il ?</summary><p>Ça dépend du projet. À titre d’exemple, le site Ker Glaz, une page unique, a pris 3 semaines de la structure à la mise en ligne.</p></details><details><summary>Qui s’occupe de l’hébergement et du nom de domaine ?</summary><p>Je vous conseille selon votre budget et je m’occupe de la mise en ligne.</p></details><details><summary>Et le référencement ?</summary><p>Chaque site part sur de bonnes bases : structure claire, balises, textes alternatifs sur les images et pages légères. Pour aller plus loin, on en parle ensemble.</p></details><details><summary>Je suis à Vannes, on peut se rencontrer ?</summary><p>Avec plaisir. Je travaille à Vannes et dans le Morbihan, et à distance partout en France.</p></details></div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact" id="contact" data-l="Contact · appel à l’action">
-  <p class="tampon">
-    <span class="xl">Dispo</span>
-    <strong>CDI · CDD · Freelance</strong>
-    <span>Vannes, Morbihan<br>ou télétravail</span>
-  </p>
-  <h2 class="xl">On bosse<br>ensemble&nbsp;?</h2>
-  <a class="btn-mail" href="mailto:floriandenis37@gmail.com">floriandenis37@gmail.com →</a>
-  <ul class="liens-contact">
-    <li><a href="https://www.linkedin.com/in/florian-denis-52421a265/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-    <!-- [FICHIER] Dépose ton CV dans assets/ sous ce nom -->
-    <li><a href="assets/CV-Florian-Denis.pdf" download>Mon CV ↓</a></li>
-  </ul>
+<!-- DEVIS -->
+<section class="o-section devis" id="devis" data-l="Formulaire de devis">
+  <div class="devis-grille">
+    <div>
+      <h2 class="xl">Parlons de<br>votre site</h2>
+      <p>Décrivez votre projet en quelques lignes, je vous réponds avec une première estimation.</p>
+      <p>Vous préférez l’e-mail ? <a class="lien-souligne" href="mailto:floriandenis37@gmail.com">floriandenis37@gmail.com</a></p>
+    </div>
+    <!-- [À COMPLÉTER] Crée un formulaire gratuit sur formspree.io et remplace [TON-ID] par ton identifiant -->
+    <form class="formulaire" action="https://formspree.io/f/[TON-ID]" method="POST">
+      <div class="duo-champs">
+        <label>Votre nom<input id="devis-nom" name="nom" autocomplete="name" required></label>
+        <label>Votre e-mail<input id="devis-email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label>Ce dont vous avez besoin
+        <select id="devis-formule" name="formule">
+          <option>Une page</option>
+          <option>Site vitrine</option>
+          <option>Refonte & retouches</option>
+          <option>Je ne sais pas encore</option>
+        </select>
+      </label>
+      <label>Votre projet<textarea id="devis-message" name="message" required placeholder="Votre activité, ce que le site doit faire, un délai souhaité…"></textarea></label>
+      <p class="rgpd">Vos informations servent uniquement à vous répondre. Voir la <a href="mentions-legales.html#confidentialite">politique de confidentialité</a>.</p>
+      <button class="btn" type="submit">Envoyer ma demande →</button>
+      <p class="retour" role="status" aria-live="polite"></p>
+    </form>
+  </div>
 </section>
 
 </main>
