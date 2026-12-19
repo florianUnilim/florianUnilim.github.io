@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ker Glaz — Florian Denis</title>
+<meta name="description" content="Le site d’une maison de vacances dans le Golfe du Morbihan, conçu et développé de A à Z.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('fd-vue')==='maquette')document.documentElement.classList.add('wf')}catch(e){}</script>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="nav" data-l="Header">
+  <a href="index.html" class="logo xl">F. Denis</a>
+  <div class="bascule k" role="group" aria-label="Affichage de la page">
+    <button type="button" data-vue="site" aria-pressed="true">Le site</button>
+    <button type="button" data-vue="maquette" aria-pressed="false">Sa maquette</button>
+  </div>
+  <nav aria-label="Navigation principale">
+    <ul class="liens">
+      <li><a class="pill" href="index.html#projets">Projets</a></li>
+      <li><a class="pill" href="index.html#competences">Compétences</a></li>
+      <li><a class="pill plein" href="index.html#contact">Me contacter</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- EN-TÊTE DU PROJET -->
+<section class="p-hero" data-l="En-tête du projet">
+  <nav aria-label="Fil d’Ariane">
+    <ol class="fil">
+      <li><a href="index.html">Accueil</a> ›</li>
+      <li><a href="index.html#projets">Projets</a> ›</li>
+      <li aria-current="page">Ker Glaz</li>
+    </ol>
+  </nav>
+  <span class="p-num xl" aria-hidden="true">01</span>
+  <h1 class="p-titre xl">Ker Glaz</h1>
+  <p class="p-sous">Le site d’une maison de vacances dans le Golfe du Morbihan</p>
+  <ul class="chips"><li class="chip">Site vitrine</li><li class="chip">Conception &amp; développement</li><li class="chip">HTML · CSS · JS</li></ul>
+
+  <div class="p-intro">
+    <div class="p-desc" data-l="Présentation"><!-- [À VÉRIFIER] Outils (HTML, CSS, JavaScript) et année 2026 : corrige si besoin. --><p>Ker Glaz est une maison de location de vacances à Saint-Armel, à 500 m du Golfe du Morbihan : deux studios indépendants toute l’année, et la maison avec piscine chauffée l’été.</p><p>J’ai conçu et développé ce site pour un client, de la structure jusqu’à la mise en ligne sur GitHub Pages, pour permettre aux propriétaires de louer en direct, sans plateforme intermédiaire.</p></div>
+    <aside class="fiche" data-l="Fiche technique">
+      <dl>
+        <div><dt>Année</dt><dd>2026</dd></div><div><dt>Cadre</dt><dd>Pour un client</dd></div><div><dt>Rôle</dt><dd>Conception & développement</dd></div><div><dt>Durée</dt><dd>3 semaines</dd></div>
+        <div><dt>Outils</dt><dd><ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">GitHub Pages</li></ul></dd></div>
+        <div><dt>Site</dt><dd><a href="https://florianunilim.github.io/kerglaz/" target="_blank" rel="noopener">Voir le site ↗</a></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- [IMAGE] Couverture — ratio 16:8, largeur conseillée 1920 px -->
+<div class="media couverture" data-l="Image de couverture 16:8" data-label="Image de couverture 16:8 — assets/kerglaz-cover.webp" style="--fond-media:#1E3F8A"><img src="assets/kerglaz-cover.webp" alt="Page d’accueil du site Ker Glaz"></div>
+
+<!-- 01 CONTEXTE -->
+<section class="p-section" data-l="Section 01 · contexte">
+  <div class="p-grille">
+    <p class="p-etiquette xl">01<small>Contexte</small></p>
+    <div>
+      <h2 class="xl apparait">Louer en direct, sans plateforme</h2>
+      <div class="prose apparait"><p>Les propriétaires voulaient <strong>leur propre vitrine pour louer en direct</strong>, sans intermédiaire : un premier contact par e-mail, puis un appel pour faire connaissance.</p><p>Le site devait présenter trois offres différentes (deux studios duplex et la maison l’été), afficher des tarifs clairs, rassurer avec les avis des voyageurs et transmettre l’esprit du lieu : une maison de famille chaleureuse, tournée vers la mer.</p><p>Ma mission : structurer les contenus, concevoir la mise en page et développer le site, puis le mettre en ligne.</p></div>
+      <figure class="apparait">
+        <div class="media cadre" data-label="La section « Côté Golfe », avec son carrousel photo — assets/kerglaz-studio.webp" style="--fond-media:#1E3F8A"><img src="assets/kerglaz-studio.webp" alt="La section « Côté Golfe », avec son carrousel photo" loading="lazy"></div>
+        <figcaption>La section « Côté Golfe », avec son carrousel photo</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 02 DÉMARCHE -->
+<section class="p-section" data-l="Section 02 · démarche">
+  <div class="p-grille">
+    <p class="p-etiquette xl">02<small>Démarche</small></p>
+    <div>
+      <h2 class="xl apparait">Une seule page, pensée pour réserver</h2>
+      <ol class="etapes">
+          <li class="etape apparait">
+            <span class="etape-num xl">01</span>
+            <div><h3>Une page unique et une navigation par ancres</h3><p>Accueil, présentation, trois univers (Côté Golfe, Côté Océan, La Grande Parenthèse), tarifs, avis, alentours, bonnes adresses et contact : tout est accessible depuis le menu, et chaque section répond à une question du voyageur.</p></div>
+            <span class="chip">Structure</span>
+          </li>
+          <li class="etape apparait">
+            <span class="etape-num xl">02</span>
+            <div><h3>Une ambiance de bord de mer</h3><p>Un bleu profond qui rappelle le « glaz » breton, ce bleu-vert changeant de la mer, des titres à empattements pour le côté chaleureux, et une couleur par studio : rouge pour Côté Golfe, bleu clair pour Côté Océan.</p></div>
+            <span class="chip">Design</span>
+          </li>
+          <li class="etape apparait">
+            <span class="etape-num xl">03</span>
+            <div><h3>Des composants pensés pour le mobile</h3><p>Carrousels photo avec pastilles, menu mobile, cartes de tarifs, témoignages et adresses classées par envie. Le tout responsive, avec un lien « Aller au contenu » et des textes alternatifs détaillés sur chaque photo.</p></div>
+            <span class="chip">Développement</span>
+          </li>
+      </ol>
+      <figure class="apparait">
+        <div class="media cadre" data-label="L’accueil et les tarifs sur mobile — assets/kerglaz-mobile.webp" style="--fond-media:#1E3F8A"><img src="assets/kerglaz-mobile.webp" alt="L’accueil et les tarifs sur mobile" loading="lazy"></div>
+        <figcaption>L’accueil et les tarifs sur mobile</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 03 RÉSULTAT -->
+<section class="p-section" data-l="Section 03 · résultat" style="--fond-media:#1E3F8A">
+  <div class="p-grille">
+    <p class="p-etiquette xl">03<small>Résultat</small></p>
+    <div>
+      <h2 class="xl apparait">Le site en ligne</h2>
+      <div class="duo">
+          <figure class="apparait">
+            <div class="media cadre" data-label="Les tarifs, lisibles d’un coup d’œil — assets/kerglaz-tarifs.webp"><img src="assets/kerglaz-tarifs.webp" alt="Les tarifs, lisibles d’un coup d’œil — Ker Glaz" loading="lazy"></div>
+            <figcaption>Les tarifs, lisibles d’un coup d’œil</figcaption>
+          </figure>
+          <figure class="apparait">
+            <div class="media cadre" data-label="Les bonnes adresses autour de la maison — assets/kerglaz-adresses.webp"><img src="assets/kerglaz-adresses.webp" alt="Les bonnes adresses autour de la maison — Ker Glaz" loading="lazy"></div>
+            <figcaption>Les bonnes adresses autour de la maison</figcaption>
+          </figure>
+      </div>
+      <figure class="apparait">
+        <div class="media cadre contain" data-label="La Grande Parenthèse : la maison louée l’été — assets/kerglaz-maison.webp" style="aspect-ratio:1389 / 868;--fond-media:#FFF6EA"><img src="assets/kerglaz-maison.webp" alt="La Grande Parenthèse : la maison louée l’été" loading="lazy"></div>
+        <figcaption>La Grande Parenthèse : la maison louée l’été</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- APPEL À L’ACTION -->
+<section class="cta apparait" data-l="Appel à l’action">
+  <div>
+    <h2 class="xl">Un projet similaire ?</h2>
+    <p>Je serais ravi d’en discuter : écrivez-moi, on en parle.</p>
+  </div>
+  <a class="btn" href="index.html#contact">Me contacter →</a>
+</section>
+
+<!-- PROJET PRÉCÉDENT / SUIVANT -->
+<nav class="suite" aria-label="Autres projets" data-l="Navigation entre projets">
+  <a href="projet-e2c-limousin.html" style="--f:#FFF6EA;--c:#12352A">
+    <small><span class="fleche">←</span> Projet précédent</small>
+    <strong class="xl">E2C Limousin</strong>
+  </a>
+  <a href="projet-mosandbier.html" style="--f:#12352A;--c:#FFF6EA">
+    <small>Projet suivant <span class="fleche">→</span></small>
+    <strong class="xl">Mos &amp; Bier</strong>
+  </a>
+</nav>
+
+</main>
+
+<footer class="pied" data-l="Footer">
+  <span>© 2026 Florian Denis — <a href="mentions-legales.html">Mentions légales</a></span>
+  <span>Vannes, France</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -69,6 +69,7 @@ a { color: inherit; }
 .media { position: relative; overflow: hidden; background: var(--fond-media, #EADFCB); }
 .media img { width: 100%; height: 100%; object-fit: cover; }
 .media.contain img { object-fit: contain; }
+.couverture img { object-position: top; }
 .media.vide img { display: none; }
 .media.vide::after {
   content: attr(data-label);
@@ -159,12 +160,13 @@ a { color: inherit; }
 .bande-texte { flex: 1 1 420px; min-width: 0; }
 .bande-haut { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
 .bande-num { font-size: clamp(56px, 6vw, 96px); line-height: .85; }
+.bande .chip { border-color: var(--contour, var(--vert)); }
 .bande h3 { font-size: clamp(36px, 4.6vw, 72px); margin-bottom: 14px; }
 .bande p { font-size: 18px; max-width: 520px; margin-bottom: 22px; }
 .vignette {
   flex: 1 1 420px; aspect-ratio: 16 / 10;
-  border: var(--bord); border-radius: 18px;
-  box-shadow: 10px 10px 0 var(--vert);
+  border: 3px solid var(--contour, var(--vert)); border-radius: 18px;
+  box-shadow: 10px 10px 0 var(--contour, var(--vert));
   color: var(--vert);
   transform: rotate(var(--rot, -2deg));
   transition: transform .4s;
