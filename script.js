@@ -1,54 +1,41 @@
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
+/* Portfolio Florian Denis — script commun à toutes les pages */
+(() => {
+  const racine = document.documentElement;
+  const CLE = 'fd-vue';
 
-// 1. Mouvement du curseur
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cursor.style.left = mx + 'px';
-  cursor.style.top = my + 'px';
-});
+  /* 1. Bascule « Le site / Sa maquette »
+     Le choix est gardé pendant la visite (sessionStorage) pour passer d'une page à l'autre. */
+  const boutons = document.querySelectorAll('[data-vue]');
+  const appliquer = (vue) => {
+    racine.classList.toggle('wf', vue === 'maquette');
+    boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vue === vue)));
+  };
+  let vue = 'site';
+  try { vue = sessionStorage.getItem(CLE) || 'site'; } catch (e) {}
+  appliquer(vue);
+  boutons.forEach((b) => b.addEventListener('click', () => {
+    appliquer(b.dataset.vue);
+    try { sessionStorage.setItem(CLE, b.dataset.vue); } catch (e) {}
+  }));
 
-(function animRing() {
-  rx += (mx - rx) * 0.13;
-  ry += (my - ry) * 0.13;
-  ring.style.left = rx + 'px';
-  ring.style.top = ry + 'px';
-  requestAnimationFrame(animRing);
+  /* 2. Images manquantes : on affiche un emplacement propre avec son nom */
+  document.querySelectorAll('.media img').forEach((img) => {
+    const marquer = () => img.closest('.media').classList.add('vide');
+    if (img.complete && img.naturalWidth === 0) marquer();
+    else img.addEventListener('error', marquer);
+  });
+
+  /* 3. Apparitions au défilement (désactivées si l'utilisateur réduit les animations) */
+  const elements = document.querySelectorAll('.apparait');
+  const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduit || !('IntersectionObserver' in window)) {
+    elements.forEach((el) => el.classList.add('vu'));
+    return;
+  }
+  const observateur = new IntersectionObserver((entrees) => {
+    entrees.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('vu'); observateur.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  elements.forEach((el) => observateur.observe(el));
 })();
-
-// 2. Effet au survol des liens et boutons
-document.querySelectorAll('a, button').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.style.width = '5px'; cursor.style.height = '5px';
-    ring.style.width = '54px'; ring.style.height = '54px';
-  });
-  el.addEventListener('mouseleave', () => {
-    cursor.style.width = '10px'; cursor.style.height = '10px';
-    ring.style.width = '36px'; ring.style.height = '36px';
-  });
-});
-
-// 3. LA NOUVELLE LOGIQUE : Changement de couleur sur fond vert
-// Remplace '.section-verte' par la classe de tes blocs à fond vert (ex: .hero-green)
-document.querySelectorAll('.section-verte').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.classList.add('sur-fond-vert');
-    ring.classList.add('sur-fond-vert');
-  });
-  el.addEventListener('mouseleave', () => {
-    cursor.classList.remove('sur-fond-vert');
-    ring.classList.remove('sur-fond-vert');
-  });
-});
-
-// 4. Animation des éléments au défilement (Fade-in)
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.fade-in').forEach(el => {
-  const r = el.getBoundingClientRect();
-  if (r.top < window.innerHeight) el.classList.add('visible');
-  else obs.observe(el);
-});

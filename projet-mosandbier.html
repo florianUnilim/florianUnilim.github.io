@@ -3,304 +3,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Mos & Bier — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
-
+<title>Mos & Bier — Florian Denis</title>
+<meta name="description" content="Projet d’école : un bar à bière écologique à Amsterdam, du nom jusqu’au manuel de marque.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('fd-vue')==='maquette')document.documentElement.classList.add('wf')}catch(e){}</script>
 </head>
-<body class="projet-page">
+<body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<!-- NAV -->
-<nav class="nav-fixe">
-  <a href="index.html" class="logo"><span>Florian</span> Denis</a>
-  <ul class="nav-links">
-    <li><a href="index.html#projets">Projets</a></li>
-    <li><a href="index.html#apropos">À propos</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-  </ul>
-</nav>
-
-
-
-<!-- ════ HERO ════ -->
-<header class="hero">
-
-  <!--  Numéro du projet ex: 01, 02, 03... -->
-  <div class="projet-num" aria-hidden="true">01</div>
-
-  <nav class="breadcrumb">
-    <a href="index.html">Accueil</a>
-    <span class="breadcrumb-sep">›</span>
-    <a href="index.html#projets">Projets</a>
-    <span class="breadcrumb-sep">›</span>
-    <span style="color:var(--brun-texte)">Mos & Bier</span>
+<!-- NAVIGATION -->
+<header class="nav" data-l="Header">
+  <a href="index.html" class="logo xl">F. Denis</a>
+  <div class="bascule k" role="group" aria-label="Affichage de la page">
+    <button type="button" data-vue="site" aria-pressed="true">Le site</button>
+    <button type="button" data-vue="maquette" aria-pressed="false">Sa maquette</button>
+  </div>
+  <nav aria-label="Navigation principale">
+    <ul class="liens">
+      <li><a class="pill" href="index.html#projets">Projets</a></li>
+      <li><a class="pill" href="index.html#competences">Compétences</a></li>
+      <li><a class="pill plein" href="index.html#contact">Me contacter</a></li>
+    </ul>
   </nav>
-
-  <div class="hero-grid">
-
-    <div class="hero-marker">
-      <div class="marker-dot"></div>
-      <div class="marker-line"></div>
-    </div>
-
-    <div class="hero-titre-bloc reveal">
-      <!--  Type de projet -->
-      <div class="projet-label">Projet académique · UI/UX · Création numérique</div>
-
-      <!-- [MODIFIER] Titre — 2 à 3 lignes idéalement
-           Mettez le dernier mot ou groupe en .mot-vert pour l'accent -->
-      <h1 class="hero-titre">
-        Création d'un bar à thème<br>
-        — Mos & <span class="mot-vert">Bier</span>
-      </h1>
-    </div>
-
-    <div class="hero-sub reveal d1">
-      <!-- [MODIFIER] Description courte -->
-      <p class="hero-desc">
-        Concevoir un dispositif de communication complet et transversal pour le lancement d'un nouveau lieu de vie. L'objectif : imaginer intégralement un concept de bar à thème dans la ville de notre choix, de son positionnement sur le marché jusqu'à la création de ses supports de communication.
-        Nous avons pris le parti de créer un bar à bière écologique au cœur d'Amsterdam. Le concept repose sur une éthique forte : un brassage local, une transparence totale sur les produits et une expérience utilisateur pensée autour de la durabilité.
-      </p>
-      <div class="hero-meta">
-        <div class="meta-row">
-          <span class="meta-lbl">Année</span>
-          <!-- [MODIFIER] -->
-          <span class="meta-val">2024</span>
-        </div>
-        <div class="meta-row">
-          <span class="meta-lbl">Rôle</span>
-          <!-- [MODIFIER] -->
-          <span class="meta-val">Graphiste</span>
-        </div>
-        <div class="meta-row">
-          <span class="meta-lbl">Durée</span>
-          <!-- [MODIFIER] -->
-          <span class="meta-val">1 mois</span>
-        </div>
-        <div class="meta-row">
-          <span class="meta-lbl">Outils</span>
-          <div class="meta-tags">
-            <!-- [MODIFIER] -->
-            <span class="tag v">Figma</span>
-            <span class="tag">Illustrator</span>
-            <span class="tag">Photoshop</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- IMAGE COVER -->
-  <div class="cover-wrap reveal d2">
-    <div class="cover-img">
-      <!-- [MODIFIER] Supprimez .cover-placeholder et mettez votre image en background CSS -->
-      <div><img src="assets/devanture-mossandbier1920.png" alt="Devanture du bar Mos & Bier" style="width:100%;height:auto;"></div>
-        <div class="cph" style="width:44%;aspect-ratio:16/10;"></div>
-        <div class="cph" style="width:15%;aspect-ratio:9/16;border-radius:10px;"></div>
-      </div>
-      <!-- [MODIFIER] Nom du projet affiché sur la cover -->
-      <div class="cover-tag">Devanture du bar Mos & Bier</div>
-    </div>
-  </div>
-
 </header>
 
+<main>
 
-<!-- ════ CONTENU ════ -->
-<main class="content">
+<!-- EN-TÊTE DU PROJET -->
+<section class="p-hero" data-l="En-tête du projet">
+  <nav aria-label="Fil d’Ariane">
+    <ol class="fil">
+      <li><a href="index.html">Accueil</a> ›</li>
+      <li><a href="index.html#projets">Projets</a> ›</li>
+      <li aria-current="page">Mos &amp; Bier</li>
+    </ol>
+  </nav>
+  <span class="p-num xl" aria-hidden="true">01</span>
+  <h1 class="p-titre xl">Mos &amp; Bier</h1>
+  <p class="p-sous">Un bar à bière écologique au cœur d’Amsterdam</p>
+  <ul class="chips"><li class="chip">Projet d’école</li><li class="chip">Identité visuelle</li><li class="chip">Communication</li></ul>
 
-  <!-- ── 01 CONTEXTE ── -->
-  <div class="section">
-    <div class="section-anchor">
-      <div class="anchor-dot"></div>
-      <div class="anchor-num">Contexte</div>
-    </div>
-    <div class="section-body">
-      <div class="section-label reveal">01 — Contexte</div>
-      <h2 class="section-title reveal d1">Le problème à résoudre</h2>
+  <div class="p-intro">
+    <div class="p-desc" data-l="Présentation"><p>Le sujet : imaginer de A à Z un bar à thème dans la ville de notre choix, de son positionnement jusqu’à ses supports de communication.</p><p>Nous avons choisi de créer un bar à bière écologique au cœur d’Amsterdam, avec une éthique forte : brassage local, transparence totale sur les produits et une expérience pensée autour de la durabilité.</p></div>
+    <aside class="fiche" data-l="Fiche technique">
+      <dl>
+        <div><dt>Année</dt><dd>2024</dd></div><div><dt>Cadre</dt><dd>Projet d’école</dd></div><div><dt>Rôle</dt><dd>Graphiste</dd></div><div><dt>Durée</dt><dd>1 mois</dd></div>
+        <div><dt>Outils</dt><dd><ul class="chips"><li class="chip">Figma</li><li class="chip">Illustrator</li><li class="chip">Photoshop</li></ul></dd></div>
+        
+      </dl>
+    </aside>
+  </div>
+</section>
 
-      <!-- [MODIFIER] -->
-      <p class="prose reveal d1">
-        À Amsterdam, ville particulièrement ambitieuse sur le plan écologique, <strong>la consommation de bière n'est pas encore intégrée au plan de développement durable.</strong> Le problème central à résoudre est donc de combler ce manque : comment permettre aux utilisateurs des bars et plus particulierement aux consommateurs de bières d'ajouter leur pierre à l'édifice écologique de la ville ?
-      </p>
-      <p class="prose reveal d2">
-        Ma mission : Créer le concept du bar, son identité visuelle et ses supports de communication. Réaliser et mettre en page un un manuel d'identité de marque et gérer la stratégie d'engagement pour fidéliser rapidement les clients.
-      </p>
+<!-- [IMAGE] Couverture — ratio 16:8, largeur conseillée 1920 px -->
+<div class="media couverture" data-l="Image de couverture 16:8" data-label="Image de couverture 16:8 — assets/devanture-mossandbier1920.webp" style="--fond-media:#2E5A48"><img src="assets/devanture-mossandbier1920.webp" alt="Devanture du bar Mos &amp; Bier"></div>
 
-      <div class="line-reveal reveal d2" style="margin: 2rem 0;"></div>
-
-      <div class="img-full reveal d2">
-        <img src="assets/capsule-biere.png" alt="Capsule de bière Mos & Bier" style="width:100%;height:auto;">
-        <div class="img-ph">
-
-        </div>
-      </div>
-      <p class="img-caption">Mockup des capsules de bière Mos & Bier</p>
+<!-- 01 CONTEXTE -->
+<section class="p-section" data-l="Section 01 · contexte">
+  <div class="p-grille">
+    <p class="p-etiquette xl">01<small>Contexte</small></p>
+    <div>
+      <h2 class="xl apparait">Le problème à résoudre</h2>
+      <div class="prose apparait"><p>Amsterdam est l’une des villes les plus ambitieuses d’Europe sur le plan écologique. Pourtant, <strong>la consommation de bière n’y est pas encore intégrée au plan de développement durable</strong>.</p><p>L’enjeu : permettre aux clients des bars, et en particulier aux amateurs de bière, d’apporter leur pierre à l’édifice écologique de la ville.</p><p>Ma mission : créer le concept du bar, son identité visuelle et ses supports de communication, réaliser et mettre en page le manuel d’identité de marque, puis imaginer une stratégie pour fidéliser rapidement les clients.</p></div>
+      <figure class="apparait">
+        <div class="media cadre" data-label="Mockup des capsules de bière Mos &amp; Bier — assets/capsule-biere.png" style="--fond-media:#2E5A48"><img src="assets/capsule-biere.png" alt="Mockup des capsules de bière Mos &amp; Bier" loading="lazy"></div>
+        <figcaption>Mockup des capsules de bière Mos &amp; Bier</figcaption>
+      </figure>
     </div>
   </div>
+</section>
 
-
-  <!-- ── 02 RECHERCHE ── -->
-  <div class="section">
-    <div class="section-anchor">
-      <div class="anchor-dot"></div>
-      <div class="anchor-num">Phase de recherche</div>
-    </div>
-    <div class="section-body">
-      <div class="section-label reveal">02 — Recherche</div>
-      <h2 class="section-title reveal d1">Comprendre avant de créer</h2>
-
-      <div class="process-bloc">
-        <!-- [MODIFIER] Étapes de recherche -->
-        <div class="process-step reveal">
-          <div class="ps-left">
-            <div class="ps-num">01 — Analyse</div>
-            <div class="ps-titre">Analyse du besoin et de l'environnement</div>
-            <div class="ps-desc">L'analyse s'est concentrée sur la ville d'Amsterdam, identifiée comme la ville la plus ambitieuse sur le plan écologique. Le constat a mis en évidence qu'il manquait une solution pour permettre aux consommateurs de bières de s'inscrire dans le plan de développement durable de leur ville. L'objectif défini était de concevoir un bar s'approvisionnant localement auprès de micro-brasseries pour éviter les transports depuis l'étranger et réduire les émissions de CO2. L'expérience devait également s'inscrire de manière globale dans l'univers de la récupération et du zéro déchet.</div>
-          </div>
-          <div class="ps-tag">1 sem.</div>
-        </div>
-        <div class="process-step reveal d1">
-          <div class="ps-left">
-            <div class="ps-num">02 — Création & conception</div>
-            <div class="ps-titre">Création de l'identité visuelle</div>
-            <div class="ps-desc">La création graphique s'est construite autour d'une identité écologique forte, influençant le choix du nom, des formes et des couleurs. Des formes organiques ont été dessinées en s'inspirant directement des courbes offertes par la nature, telles que les lacs, les rivières, les clairières ou la mousse sur les arbres. L'aspect visuel s'appuie sur une palette exclusive de nuances de vert associée à un fond beige pour contrebalancer. Le logo a été conçu dans une forme ronde, car il a été identifié que tous les sigles écologiques utilisent cette forme. Enfin, la typographie "Flower Kingdom" a été sélectionnée pour apporter un style "DIY" et "fait main" rappelant les valeurs de récupération, tandis que la police "Inter" a été ajoutée pour contrebalancer avec un style plus simple pour le corps du texte.</div>
-          </div>
-          <div class="ps-tag">3 sem.</div>
-        </div>
-        <div class="process-step reveal d2">
-          <div class="ps-left">
-            <div class="ps-num">03 — Synthèse</div>
-            <div class="ps-titre">Synthèse du dispositif de communication</div>
-            <div class="ps-desc">Mos & Bier se présente comme le seul bar écologique d'Amsterdam, offrant une consommation éthique et respectueuse de l'environnement. L'ensemble de la création a été décliné sur de multiples supports (bouteilles, enseignes, chevalets) et documenté au sein d'un manuel d'identité. Le dispositif prolonge cette réflexion jusqu'à l'expérience client en intégrant une carte de fidélité : au bout de 10 points cumulés, celle-ci permet de reverser de l'argent pour financer la reforestation dans le monde.</div>
-          </div>
-          <div class="ps-tag">3 j.</div>
-        </div>
-      </div>
+<!-- 02 DÉMARCHE -->
+<section class="p-section" data-l="Section 02 · démarche">
+  <div class="p-grille">
+    <p class="p-etiquette xl">02<small>Démarche</small></p>
+    <div>
+      <h2 class="xl apparait">Comprendre avant de créer</h2>
+      <ol class="etapes">
+          <li class="etape apparait">
+            <span class="etape-num xl">01</span>
+            <div><h3>Analyse du besoin et de l’environnement</h3><p>L’analyse s’est concentrée sur Amsterdam. Il manquait une solution pour que les consommateurs de bière s’inscrivent dans le plan de développement durable de la ville. L’objectif : un bar qui s’approvisionne auprès de micro-brasseries locales pour éviter les transports depuis l’étranger, dans un univers de récupération et de zéro déchet.</p></div>
+            <span class="chip">1 sem.</span>
+          </li>
+          <li class="etape apparait">
+            <span class="etape-num xl">02</span>
+            <div><h3>Création de l’identité visuelle</h3><p>Une identité écologique forte, qui guide le nom, les formes et les couleurs. Des formes organiques inspirées des lacs, des rivières, des clairières ou de la mousse sur les arbres. Une palette de verts sur fond beige. Un logo rond, comme la plupart des sigles écologiques. La typographie « Flower Kingdom » apporte un côté fait main qui rappelle la récupération, et « Inter » garde le texte courant simple et lisible.</p></div>
+            <span class="chip">3 sem.</span>
+          </li>
+          <li class="etape apparait">
+            <span class="etape-num xl">03</span>
+            <div><h3>Synthèse du dispositif de communication</h3><p>Mos &amp; Bier se présente comme le seul bar écologique d’Amsterdam. L’identité est déclinée sur de nombreux supports (bouteilles, enseignes, chevalets) et documentée dans un manuel d’identité. Une carte de fidélité prolonge l’expérience : au bout de 10 points, une somme est reversée pour financer la reforestation.</p></div>
+            <span class="chip">3 j.</span>
+          </li>
+      </ol>
+      <figure class="apparait">
+        <div class="media cadre" data-label="La Brouwner, une autre bière de la gamme — assets/etiquettebiere.png" style="--fond-media:#2E5A48"><img src="assets/etiquettebiere.png" alt="La Brouwner, une autre bière de la gamme" loading="lazy"></div>
+        <figcaption>La Brouwner, une autre bière de la gamme</figcaption>
+      </figure>
     </div>
   </div>
+</section>
 
-
-  <!-- ── 03 CONCEPTION ── -->
-  <div class="section">
-    <div class="section-anchor">
-      <div class="anchor-dot"></div>
-      <div class="anchor-num">Phase de conception</div>
-    </div>
-    <div class="section-body">
-      <div class="section-label reveal">03 — Conception</div>
-      <h2 class="section-title reveal d1">Les differentes conceptions</h2>
-
-      <!-- 2 images -->
-      <div class="img-2col reveal d2">
-        <div>
-          <div class="img-full" style="margin:0;">
-            
-            <div class="img-ph"><img src="assets/etiquettebiere.png" alt="etiquette biere" style="width:auto;height:auto;"></div>
-          </div>
-          <p class="img-caption">Etiquette de bière face 1 — Mos & Bier</p>
-        </div>
-        <div>
-          <div class="img-full" style="margin:0;">
-            
-            <div class="img-ph"><img src="assets/etiquettebiere2.png" alt="etiquettebiere.png" style="width:800px;height:auto;"></div>
-          </div>
-          <p class="img-caption">Etiquette de bière face 2 — Mos & Bier</p>
-        </div>
+<!-- 03 RÉSULTAT -->
+<section class="p-section" data-l="Section 03 · résultat" style="--fond-media:#2E5A48">
+  <div class="p-grille">
+    <p class="p-etiquette xl">03<small>Résultat</small></p>
+    <div>
+      <h2 class="xl apparait">Les différents supports</h2>
+      <div class="duo">
+          <figure class="apparait">
+            <div class="media cadre" data-label="La Blond Bier, face avant — assets/etiquettebiere2.png"><img src="assets/etiquettebiere2.png" alt="La Blond Bier, face avant — Mos &amp; Bier" loading="lazy"></div>
+            <figcaption>La Blond Bier, face avant</figcaption>
+          </figure>
+          <figure class="apparait">
+            <div class="media cadre" data-label="La Blond Bier, dos de l’étiquette — assets/etiquettebiere3.png"><img src="assets/etiquettebiere3.png" alt="La Blond Bier, dos de l’étiquette — Mos &amp; Bier" loading="lazy"></div>
+            <figcaption>La Blond Bier, dos de l’étiquette</figcaption>
+          </figure>
       </div>
+      <figure class="apparait">
+        <div class="media cadre contain" data-label="L’étiquette complète, à plat — assets/etiquettebierefull.png" style="aspect-ratio:1920 / 829;--fond-media:#FFF6EA"><img src="assets/etiquettebierefull.png" alt="L’étiquette complète, à plat" loading="lazy"></div>
+        <figcaption>L’étiquette complète, à plat</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- APPEL À L’ACTION -->
+<section class="cta apparait" data-l="Appel à l’action">
+  <div>
+    <h2 class="xl">Un projet similaire ?</h2>
+    <p>Je serais ravi d’en discuter : écrivez-moi, on en parle.</p>
+  </div>
+  <a class="btn" href="index.html#contact">Me contacter →</a>
+</section>
+
+<!-- PROJET PRÉCÉDENT / SUIVANT -->
+<nav class="suite" aria-label="Autres projets" data-l="Navigation entre projets">
+  <a href="projet-e2c-limousin.html" style="--f:#FFF6EA;--c:#12352A">
+    <small><span class="fleche">←</span> Projet précédent</small>
+    <strong class="xl">E2C Limousin</strong>
+  </a>
+  <a href="projet-gatignol.html" style="--f:#FFF6EA;--c:#12352A">
+    <small>Projet suivant <span class="fleche">→</span></small>
+    <strong class="xl">Gatignol Charpentes</strong>
+  </a>
+</nav>
 
 </main>
 
-
-<!-- BANDE CTA -->
-<div class="bande-finale reveal">
-  <div class="bande-txt">
-    <!-- [MODIFIER] -->
-    <h4>Vous avez un projet similaire ?</h4>
-    <p>Je serais ravi d'en discuter. Chaque projet commence par une bonne conversation.</p>
-  </div>
-  <a href="index.html#contact" class="btn-blanc">Me contacter</a>
-</div>
-
-
-<!-- NAV PROJETS -->
-<nav class="nav-projets">
-  <!-- [MODIFIER] -->
-  <a href="#" class="np-item">
-    <div class="np-arrow">←</div>
-    <div class="np-info">
-      <div class="np-dir">Projet précédent</div>
-      <div class="np-titre">Identité visuelle — Studio créatif</div>
-      <div class="np-type">Branding · Figma</div>
-    </div>
-  </a>
-  <a href="#" class="np-item">
-    <div class="np-info">
-      <div class="np-dir">Projet suivant</div>
-      <div class="np-titre">Interface SaaS Analytics</div>
-      <div class="np-type">Dashboard · UI Design</div>
-    </div>
-    <div class="np-arrow">→</div>
-  </a>
-</nav>
-
-<footer>
-  <div class="footer-logo"><span>Florian</span> Denis</div>
-  <div class="footer-r footer-link"><p>© 2026 Florian Denis — <a href="mentions-legales.html" class="mentions-legales">Mentions légales</a></p></div>
-  <div class="footer-r">Vannes, France · 2026</div>
+<footer class="pied" data-l="Footer">
+  <span>© 2026 Florian Denis — <a href="mentions-legales.html">Mentions légales</a></span>
+  <span>Vannes, France</span>
 </footer>
 
-
-<script>
-/* Curseur */
-const cursor = document.getElementById('cursor');
-const ring   = document.getElementById('cursorRing');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
-(function loop(){ rx+=(mx-rx)*.13; ry+=(my-ry)*.13; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
-document.querySelectorAll('a,button').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{ cursor.style.width='5px';cursor.style.height='5px';ring.style.width='54px';ring.style.height='54px'; });
-  el.addEventListener('mouseleave',()=>{ cursor.style.width='10px';cursor.style.height='10px';ring.style.width='36px';ring.style.height='36px'; });
-});
-
-/* Révélations scroll */
-const obs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target); } });
-},{threshold:.08});
-document.querySelectorAll('.reveal, .line-reveal').forEach(el=>{
-  if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('show');
-  else obs.observe(el);
-});
-
-
-// On cible ta barre de navigation
-const navProjets = document.querySelector('.nav-projets');
-
-// On mémorise la dernière position du scroll
-let dernierePositionScroll = 0;
-
-window.addEventListener('scroll', () => {
-    // On récupère la position actuelle du scroll
-    let positionActuelle = window.scrollY;
-    
-    // On vérifie si on descend ou on monte
-    if (positionActuelle > dernierePositionScroll && positionActuelle > 100) {
-        // SCROLL VERS LE BAS (et on a passé les 100 premiers pixels)
-        navProjets.classList.add('hidden');
-    } else {
-        // SCROLL VERS LE HAUT
-        navProjets.classList.remove('hidden');
-    }
-    
-    // On met à jour la dernière position pour le prochain calcul
-    // Le Math.max(0, ...) évite un bug sur les téléphones (l'effet de rebond)
-    dernierePositionScroll = Math.max(0, positionActuelle); 
-});
-</script>
+<script src="script.js"></script>
 </body>
 </html>

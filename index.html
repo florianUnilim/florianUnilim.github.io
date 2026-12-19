@@ -1,303 +1,160 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio — Florian Denis</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florian Denis — Webdesigner & intégrateur WordPress</title>
+<meta name="description" content="Portfolio de Florian Denis, webdesigner et intégrateur WordPress basé à Vannes. Je conçois des sites dans Figma et je les intègre jusqu’à la mise en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('fd-vue')==='maquette')document.documentElement.classList.add('wf')}catch(e){}</script>
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<!-- NAVIGATION -->
+<header class="nav" data-l="Header">
+  <a href="#" class="logo xl">F. Denis</a>
+  <div class="bascule k" role="group" aria-label="Affichage de la page">
+    <button type="button" data-vue="site" aria-pressed="true">Le site</button>
+    <button type="button" data-vue="maquette" aria-pressed="false">Sa maquette</button>
+  </div>
+  <nav aria-label="Navigation principale">
+    <ul class="liens">
+      <li><a class="pill" href="#projets">Projets</a></li>
+      <li><a class="pill" href="#competences">Compétences</a></li>
+      <li><a class="pill plein" href="#contact">Me contacter</a></li>
+    </ul>
+  </nav>
+</header>
 
-<!-- NAV -->
-<nav class="nav-fixe">
-  <a href="#" class="logo"><span>Florian</span> Denis</a>
-  <ul class="nav-links">
-    <li><a href="#projets">Projets</a></li>
-    <li><a href="#apropos">À propos</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+<main>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-tag fade-in"> Webdesign · Intégration WordPress</div>
-    <h1 class="fade-in d1">
-      Je conçois des interfaces<br>
-      <span class="accent">De la maquette à l’intégration.</span>
-    </h1>
-    <p class="hero-desc fade-in d2">Jeune diplômé passionné par le web, je conçois le design de vos sites et je m'occupe de les integrer proprement. Je cherche aujourd'hui mon premier poste en CDI pour rejoindre une équipe et faire mes preuves.</p>
-    <div class="hero-actions fade-in d3">
-      <a href="#projets" class="btn-primary">Voir mes projets</a>
-      <a href="#contact" class="btn-ghost">Me contacter</a>
+<section class="hero" data-l="Hero">
+  <p class="astuce main">↑ bascule sur « Sa maquette » pour voir comment cette page est construite</p>
+  <h1 class="xl">
+    <span data-l="H1 · ligne 1">Je conçois,</span>
+    <span class="accent" data-l="H1 · ligne 2 · couleur accent">j’intègre,</span>
+    <span data-l="H1 · ligne 3">je livre.</span>
+  </h1>
+  <div class="hero-bas">
+    <p class="intro" data-l="Paragraphe d’intro">Moi c’est <b>Florian</b>. Je conçois des sites dans Figma, puis je les monte dans WordPress jusqu’à la mise en ligne. Je sors d’un BUT MMI, je suis passé par l’agence, et je cherche une équipe à Vannes ou en télétravail.</p>
+    <div class="portrait-wrap">
+      <!-- [IMAGE] Ton portrait — ratio 3:4, ex. 600 × 800 px -->
+      <div class="media portrait" data-l="Image · portrait 3:4" data-label="Ton portrait — assets/portrait.jpg"><img src="assets/portrait.jpg" alt="Portrait de Florian Denis"></div>
+      <span class="cest-moi main" aria-hidden="true">c’est moi →</span>
     </div>
-  </div>
-
-  <div class="hero-right fade-in d2">
-    <div class="hero-mini">
-      <div class="mini-thumb mt-1">
-        <a href="projet-mosandbier.html">
-          <div class="mini-thumb-overlay">
-            <div class="mini-mockup"><img src="assets/devanture-mossandbier.png" alt="Desktop Preview" width="100%" height="100%" margin="0" padding="0" border-radius="4px"></div>
-          </div>
-        </a>
-      </div>
-      <div class="mini-info">
-        <div class="mini-title">Mos & Bier</div>
-        <div class="mini-meta">UX / UI · Figma · Illustrator · Photoshop</div>
-      </div>
-    </div>
-
-   
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-strip">
-  <div class="marquee-inner">
-    <span class="marquee-item">UX Research</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">UI Design</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">Webdesign</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">WordPress</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">Intégration web</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">Design System</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">Prototypage</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">Figma</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">UX Research</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">UI Design</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">Webdesign</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">WordPress</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">Intégration web</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">Design System</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">Prototypage</span><span class="marquee-sep"> · </span>
-    <span class="marquee-item">Figma</span><span class="marquee-sep"> · </span>
-  </div>
+<!-- BANDEAUX CROISÉS -->
+<div class="bandeaux" aria-hidden="true" data-l="Bandeaux défilants">
+  <div class="bandeau b1"><span class="defile xl">Maquette · Structure · Intégration · Mise en ligne · Maquette · Structure · Intégration · Mise en ligne · Maquette · Structure · Intégration · Mise en ligne · Maquette · Structure · Intégration · Mise en ligne · </span></div>
+  <div class="bandeau b2"><span class="defile xl">UX · UI · Figma · WordPress · Divi · SEO · IA · UX · UI · Figma · WordPress · Divi · SEO · IA · UX · UI · Figma · WordPress · Divi · SEO · IA · UX · UI · Figma · WordPress · Divi · SEO · IA · </span></div>
 </div>
 
 <!-- PROJETS -->
-<section id="projets">
-  <div class="section-header fade-in">
-    <div>
-      <div class="section-label">Sélection de travaux</div>
-      <h2>Projets</h2>
+<section class="projets" id="projets">
+  <div class="titre-section">
+    <h2 class="xl" data-l="Titre de section">Mes <span class="accent">projets</span></h2>
+    <p>Projets d’école et d’agence</p>
+  </div>
+  <a href="projet-mosandbier.html" class="bande apparait" style="--fond:#12352A;--encre:#FFF6EA;--fond-media:#2E5A48;--rot:-2deg" data-l="Projet 01 · texte + image">
+    <div class="bande-texte">
+      <div class="bande-haut">
+        <span class="bande-num xl">01</span>
+        <span class="chip">Identité</span>
+      </div>
+      <h3 class="xl">Mos &amp; Bier</h3>
+      <p>Projet d’école : un bar à bière écologique à Amsterdam, du nom jusqu’au manuel de marque.</p>
+      <span class="lien-souligne">Voir le projet →</span>
     </div>
-    <a href="#" class="voir-tout">Tous les projets →</a>
-  </div>
-
-  <div class="projets-grid">
-
-    <a href="projet-mosandbier.html" class="projet-card pc-large fade-in">
-      <div class="projet-thumb pt-vert">
-        <div class="thumb-lines"></div>
-        <div class="thumb-deco">
-          <div class="deco-screen desktop"><img src="assets/devanture-mossandbier.png" alt="Desktop Preview" width="100%" height="100%" margin="0" padding="0" border-radius="4px"></div>
-          
-        </div>
-        <div class="thumb-tag">Création numérique</div>
+    <div class="media vignette" data-label="Aperçu Mos &amp; Bier — assets/devanture-mossandbier.png"><img src="assets/devanture-mossandbier.png" alt="Devanture du bar Mos &amp; Bier" loading="lazy"></div>
+  </a>
+  <a href="projet-gatignol.html" class="bande apparait" style="--fond:#FFF6EA;--encre:#12352A;--fond-media:#EADFCB;--rot:1deg" data-l="Projet 02 · texte + image">
+    <div class="bande-texte">
+      <div class="bande-haut">
+        <span class="bande-num xl">02</span>
+        <span class="chip">WordPress · Divi</span>
       </div>
-      <div class="projet-body">
-        <div class="projet-titre">Mos & Bier</div>
-        <div class="projet-desc">Projet académique - Imaginer intégralement un bar à thème implanté dans la ville de notre choix, puis développer une stratégie et des supports de communication répondant précisément à ses attentes et à son marché. </div>
-        <div class="projet-footer">
-          <div class="tags">
-            <span class="tag v">Illustrator</span>
-            <span class="tag">Photoshop</span>
-            <span class="tag">Figma</span>
-          </div>
-          <div class="proj-arrow">→</div>
-        </div>
+      <h3 class="xl">Gatignol Charpentes</h3>
+      <p>J’ai monté le site à partir de la maquette du webdesigner : mise en page, contenus, choix des photos.</p>
+      <span class="lien-souligne">Voir le projet →</span>
+    </div>
+    <div class="media vignette" data-label="Aperçu Gatignol Charpentes — assets/gatignol-miniature.png"><img src="assets/gatignol-miniature.png" alt="Aperçu du site Gatignol Charpentes" loading="lazy"></div>
+  </a>
+  <a href="projet-easymob87.html" class="bande apparait" style="--fond:#E8462A;--encre:#FFF6EA;--fond-media:#F4A08F;--rot:-1.5deg" data-l="Projet 03 · texte + image">
+    <div class="bande-texte">
+      <div class="bande-haut">
+        <span class="bande-num xl">03</span>
+        <span class="chip">Site vitrine</span>
       </div>
-    </a>
-
-    <a href="#" class="projet-card pc-medium fade-in d1">
-      <div class="projet-thumb pt-beige">
-        <div class="thumb-lines-dark"></div>
-        <div class="thumb-deco">
-          <div class="deco-screen dark" style="width:58%;aspect-ratio:16/10;"></div>
-        </div>
-        <div class="thumb-tag" style="color:var(--vert-foret);"></div>
+      <h3 class="xl">EasyMob87</h3>
+      <p>Le site d’un taxi adapté en Haute-Vienne, que j’ai réalisé et intégré.</p>
+      <span class="lien-souligne">Voir le projet →</span>
+    </div>
+    <div class="media vignette" data-label="Aperçu EasyMob87 — assets/easymob87-miniature.png"><img src="assets/easymob87-miniature.png" alt="Aperçu du site EasyMob87" loading="lazy"></div>
+  </a>
+  <a href="projet-e2c-limousin.html" class="bande apparait" style="--fond:#FFF6EA;--encre:#12352A;--fond-media:#FFE08A;--rot:2deg" data-l="Projet 04 · texte + image">
+    <div class="bande-texte">
+      <div class="bande-haut">
+        <span class="bande-num xl">04</span>
+        <span class="chip">Animations</span>
       </div>
-      <div class="projet-body">
-        <div class="projet-titre"></div>
-        <div class="projet-desc"></div>
-        <div class="projet-footer">
-          <div class="tags">
-            <span class="tag v"></span>
-            <span class="tag"></span>
-            <span class="tag"></span>
-          </div>
-          <div class="proj-arrow">→</div>
-        </div>
-      </div>
-    </a>
-
-    <a href="#" class="projet-card pc-small fade-in d1">
-      <div class="projet-thumb pt-fonce">
-        <div class="thumb-lines"></div>
-        <div class="thumb-deco">
-          <div class="deco-screen" style="width:42%;aspect-ratio:1/1;border-radius:50%;"></div>
-        </div>
-        <div class="thumb-tag">Branding</div>
-      </div>
-      <div class="projet-body">
-        <div class="projet-titre">title</div>
-        <div class="projet-desc">description du projet</div>
-        <div class="projet-footer">
-          <div class="tags">
-            <span class="tag v">tag 1</span>
-            <span class="tag">tag 2</span>
-          </div>
-          <div class="proj-arrow">→</div>
-        </div>
-      </div>
-    </a>
-
-    <a href="#" class="projet-card pc-small fade-in d2">
-      <div class="projet-thumb pt-sable">
-        <div class="thumb-lines-dark"></div>
-        <div class="thumb-deco">
-          <div class="deco-screen tablet dark"></div>
-        </div>
-        <div class="thumb-tag" style="color:var(--vert-foret);">Mobile</div>
-      </div>
-      <div class="projet-body">
-        <div class="projet-titre">Atitre</div>
-        <div class="projet-desc">description du projet</div>
-        <div class="projet-footer">
-          <div class="tags">
-            <span class="tag v">tag 1</span>
-            <span class="tag">tag 2</span>
-          </div>
-          <div class="proj-arrow">→</div>
-        </div>
-      </div>
-    </a>
-
-    <a href="#" class="projet-card pc-small fade-in d3">
-      <div class="projet-thumb pt-warm">
-        <div class="thumb-lines-dark" style="opacity:0.06;background-image:repeating-linear-gradient(45deg,transparent,transparent 14px,rgba(42,64,52,0.4) 14px,rgba(42,64,52,0.4) 15px);"></div>
-        <div class="thumb-deco">
-          <div style="display:flex;gap:5px;align-items:flex-end;">
-            <div style="width:18px;height:46px;background:rgba(42,64,52,0.18);border-radius:2px 2px 0 0;"></div>
-            <div style="width:18px;height:66px;background:rgba(42,64,52,0.32);border-radius:2px 2px 0 0;"></div>
-            <div style="width:18px;height:38px;background:rgba(42,64,52,0.18);border-radius:2px 2px 0 0;"></div>
-            <div style="width:18px;height:76px;background:rgba(42,64,52,0.48);border-radius:2px 2px 0 0;"></div>
-            <div style="width:18px;height:52px;background:rgba(42,64,52,0.28);border-radius:2px 2px 0 0;"></div>
-          </div>
-        </div>
-        <div class="thumb-tag" style="color:var(--vert-foret);">WordPress</div>
-      </div>
-      <div class="projet-body">
-        <div class="projet-titre">titre du projet</div>
-        <div class="projet-desc">descirption</div>
-        <div class="projet-footer">
-          <div class="tags">
-            <span class="tag v">tag 1</span>
-            <span class="tag">tag 2</span>
-          </div>
-          <div class="proj-arrow">→</div>
-        </div>
-      </div>
-    </a>
-
-  </div>
+      <h3 class="xl">E2C Limousin</h3>
+      <p>Sur un site déjà en ligne : corrections de contenu et ajout d’animations.</p>
+      <span class="lien-souligne">Voir le projet →</span>
+    </div>
+    <div class="media vignette" data-label="Aperçu E2C Limousin — assets/e2c-miniature.png"><img src="assets/e2c-miniature.png" alt="Aperçu du site E2C Limousin" loading="lazy"></div>
+  </a>
 </section>
 
-<!-- À PROPOS -->
-<section class="apropos-section" id="apropos">
-  <div class="section-header fade-in">
-    <div>
-      <div class="section-label">Qui je suis</div>
-      <h2>À propos</h2>
+<!-- COMPÉTENCES -->
+<section class="competences" id="competences" data-l="Compétences · liste de tags">
+  <div class="conteneur">
+    <div class="entete">
+      <h2 class="xl">Ce que<br>je sais faire</h2>
+      <p>Les outils que j’utilise au quotidien, appris en formation puis en agence.</p>
     </div>
-  </div>
-  <div class="apropos-grid">
-    <div class="fade-in">
-      <p class="apropos-intro">
-        Webdesigner / integrateur web basé à <strong>Vannes</strong>, je travaille principalement sur la création de sites web et leur intégration.
-      </p>
-      <p class="apropos-detail">
-        Après une formation en BUT metiers du multimedia et de  l'internet et des expériences en agence de communication, j'ai développé une double compétence design + technique qui me permet de suivre un projet de sa conception à sa mise en ligne.<br><br>
-        Je m'appuie sur les competences que j ai pu acquerir durant mes stages et ma formation pour mener a bien chaques projets; Figma pour concevoir les maquettes, WordPress pour livrer les sites.<br><br>
-        Aujourd'hui à la recherche d'une entreprise souhaitant me donner une chance de me développer professionnellement.
-      </p>
-    </div>
-
-    <div class="fade-in d1">
-      <div class="comp-grid">
-        <div class="comp-card">
-          <div class="comp-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></div>
-          <div class="comp-titre">SEO & Optimisation</div>
-          <div class="comp-desc">Bonnes pratiques web, sémantique, référencement naturel</div>
-        </div>
-        <div class="comp-card">
-          <div class="comp-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="11" width="8" height="10" rx="1"/><rect x="3" y="16" width="8" height="5" rx="1"/></svg></div>
-          <div class="comp-titre">UI/UX Design</div>
-          <div class="comp-desc">Maquettes, design systems, composants</div>
-        </div>
-        <div class="comp-card">
-          <div class="comp-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-          <div class="comp-titre">Intégration web</div>
-          <div class="comp-desc">HTML, CSS, WordPress DIVI</div>
-        </div>
-        <div class="comp-card">
-          <div class="comp-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-          <div class="comp-titre">Prototypage</div>
-          <div class="comp-desc">Flows interactifs, micro-interactions</div>
-        </div>
-      </div>
-      <div class="outils">
-        <span class="outil p">Figma</span>
-        <span class="outil p">WordPress DIVI</span>
-        <span class="outil">HTML/CSS</span>
-        <span class="outil">Adobe XD</span>
-        <span class="outil">Illustrator</span>
-        <span class="outil">Photoshop</span>
-      </div>
-    </div>
+    <ul class="stickers">
+      <li class="sticker" style="--t:34px;--f:var(--vert);--c:var(--creme);--r:-3deg">Maîtrise des IA</li>
+      <li class="sticker" style="--t:26px;--f:var(--creme);--c:var(--vert);--r:2deg">Figma</li>
+      <li class="sticker" style="--t:30px;--f:var(--rouge);--c:var(--creme);--r:-1deg">WordPress · Divi</li>
+      <li class="sticker" style="--t:40px;--f:var(--creme);--c:var(--vert);--r:4deg">SEO</li>
+      <li class="sticker" style="--t:22px;--f:var(--vert);--c:var(--creme);--r:1deg">HTML / CSS</li>
+      <li class="sticker" style="--t:26px;--f:var(--creme);--c:var(--vert);--r:-2deg">UI / UX design</li>
+      <li class="sticker" style="--t:20px;--f:var(--creme);--c:var(--vert);--r:0deg">Prototypage</li>
+      <li class="sticker" style="--t:18px;--f:var(--vert);--c:var(--creme);--r:-4deg">Illustrator</li>
+      <li class="sticker" style="--t:18px;--f:var(--creme);--c:var(--vert);--r:1deg">Photoshop</li>
+      <li class="sticker" style="--t:22px;--f:var(--rouge);--c:var(--creme);--r:3deg">BUT MMI</li>
+      <li class="sticker" style="--t:20px;--f:var(--creme);--c:var(--vert);--r:-1deg">Expérience en agence</li>
+    </ul>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="contact-section" id="contact">
-  <div class="contact-inner">
-    <div class="fade-in">
-      <div class="section-label">Me contacter</div>
-      <h2>On travaille ensemble ?</h2>
-      <p class="contact-text">
-       Vous avez un poste à pourvoir ou vous souhaitez simplement échanger sur mes projets ? N'hésitez pas à me contacter directement par mail ou sur LinkedIn.
-      Web designer/Integrateur web à la recherche d'opportunités en CDI ou CDD sur Vannes, dans le Morbihan et en teletravail dans toute la France.
-      </p>
-    </div>
-    <div class="contact-links fade-in d1">
-      <a href="mailto:floriandenis37@gmail.com" class="clink">
-        <div class="clink-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-        <div><div class="clink-label">Email</div><div class="clink-val">floriandenis37@gmail.com</div></div>
-        <div class="clink-arr">→</div>
-      </a>
-      <a href="https://www.linkedin.com/in/florian-denis-52421a265/" class="clink">
-        <div class="clink-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
-        <div><div class="clink-label">LinkedIn</div><div class="clink-val">linkedin.com/in/Floriandenis</div></div>
-        <div class="clink-arr">→</div>
-      </a>
-      <a href="#" class="clink">
-        <div class="clink-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-        <div><div class="clink-label">CV</div><div class="clink-val">Télécharger mon CV</div></div>
-        <div class="clink-arr">↓</div>
-      </a>
-    </div>
-  </div>
+<section class="contact" id="contact" data-l="Contact · appel à l’action">
+  <p class="tampon">
+    <span class="xl">Dispo</span>
+    <strong>CDI · CDD</strong>
+    <span>Vannes, Morbihan<br>ou télétravail</span>
+  </p>
+  <h2 class="xl">On bosse<br>ensemble&nbsp;?</h2>
+  <a class="btn-mail" href="mailto:floriandenis37@gmail.com">floriandenis37@gmail.com →</a>
+  <ul class="liens-contact">
+    <li><a href="https://www.linkedin.com/in/florian-denis-52421a265/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+    <!-- [FICHIER] Dépose ton CV dans assets/ sous ce nom -->
+    <li><a href="assets/CV-Florian-Denis.pdf" download>Mon CV ↓</a></li>
+  </ul>
 </section>
 
-<footer>
-  <div class="footer-logo"><span>Florian</span> Denis</div>
-  <div class="footer-r footer-link"><p>© 2026 Florian Denis — <a href="mentions-legales.html" class="mentions-legales">Mentions légales</a></p></div>
-  <div class="footer-r">Vannes, France · 2026</div>
+</main>
+
+<footer class="pied" data-l="Footer">
+  <span>© 2026 Florian Denis — <a href="mentions-legales.html">Mentions légales</a></span>
+  <span>Vannes, France</span>
 </footer>
 
 <script src="script.js"></script>

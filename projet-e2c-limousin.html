@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E2C Limousin — Florian Denis</title>
+<meta name="description" content="Sur un site déjà en ligne : corrections de contenu et ajout d’animations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('fd-vue')==='maquette')document.documentElement.classList.add('wf')}catch(e){}</script>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="nav" data-l="Header">
+  <a href="index.html" class="logo xl">F. Denis</a>
+  <div class="bascule k" role="group" aria-label="Affichage de la page">
+    <button type="button" data-vue="site" aria-pressed="true">Le site</button>
+    <button type="button" data-vue="maquette" aria-pressed="false">Sa maquette</button>
+  </div>
+  <nav aria-label="Navigation principale">
+    <ul class="liens">
+      <li><a class="pill" href="index.html#projets">Projets</a></li>
+      <li><a class="pill" href="index.html#competences">Compétences</a></li>
+      <li><a class="pill plein" href="index.html#contact">Me contacter</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- EN-TÊTE DU PROJET -->
+<section class="p-hero" data-l="En-tête du projet">
+  <nav aria-label="Fil d’Ariane">
+    <ol class="fil">
+      <li><a href="index.html">Accueil</a> ›</li>
+      <li><a href="index.html#projets">Projets</a> ›</li>
+      <li aria-current="page">E2C Limousin</li>
+    </ol>
+  </nav>
+  <span class="p-num xl" aria-hidden="true">04</span>
+  <h1 class="p-titre xl">E2C Limousin</h1>
+  <p class="p-sous">Faire vivre un site déjà en ligne</p>
+  <ul class="chips"><li class="chip">Évolution de site</li><li class="chip">Contenus</li><li class="chip">Animations</li></ul>
+
+  <div class="p-intro">
+    <div class="p-desc" data-l="Présentation"><!-- [À VÉRIFIER] Le site est crédité à l’agence Crimson Factory : précise ton cadre (stage, alternance, CDD…) dans la fiche technique. --><p>L’École de la Deuxième Chance du Limousin accompagne les 16-30 ans vers l’emploi grâce à un parcours gratuit qui alterne formation et immersion en entreprise, sur deux sites : Verneuil-sur-Vienne et La Souterraine.</p><p>Sur ce site déjà en ligne, réalisé par l’agence Crimson Factory, mon intervention a surtout porté sur la correction des contenus et sur l’ajout et l’ajustement d’animations.</p><!-- [À PRÉCISER] Étapes 02 et 03 : ajoute des exemples de corrections et le type d’animations (apparition au scroll, survol…). --></div>
+    <aside class="fiche" data-l="Fiche technique">
+      <dl>
+        <!-- [À COMPLÉTER] Remplace « À compléter » (surligné en jaune) par l’année et la durée --><div><dt>Année</dt><dd><span class="a-completer">À compléter</span></dd></div><div><dt>Cadre</dt><dd>Agence Crimson Factory</dd></div><div><dt>Rôle</dt><dd>Intégrateur web</dd></div><div><dt>Durée</dt><dd><span class="a-completer">À compléter</span></dd></div>
+        <div><dt>Outils</dt><dd><ul class="chips"><li class="chip">WordPress</li><li class="chip">Animations</li></ul></dd></div>
+        <div><dt>Site</dt><dd><a href="https://e2c-limousin.fr/" target="_blank" rel="noopener">e2c-limousin.fr ↗</a></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- [IMAGE] Couverture — ratio 16:8, largeur conseillée 1920 px -->
+<div class="media couverture" data-l="Image de couverture 16:8" data-label="Image de couverture 16:8 — assets/e2c-cover.png" style="--fond-media:#FFE08A"><img src="assets/e2c-cover.png" alt="Page d’accueil du site E2C Limousin"></div>
+
+<!-- 01 CONTEXTE -->
+<section class="p-section" data-l="Section 01 · contexte">
+  <div class="p-grille">
+    <p class="p-etiquette xl">01<small>Contexte</small></p>
+    <div>
+      <h2 class="xl apparait">Le problème à résoudre</h2>
+      <div class="prose apparait"><p>Le site s’adresse à la fois aux jeunes, aux entreprises partenaires et aux financeurs. Pour rester crédible auprès de publics aussi différents, <strong>les informations devaient être justes et à jour</strong>.</p><p>La navigation devait aussi être assez vivante pour donner envie aux jeunes de découvrir l’école et de candidater.</p><p>Ma mission : intervenir sur un site existant sans casser sa structure, en corrigeant les contenus et en ajoutant ou ajustant des animations.</p></div>
+      <figure class="apparait">
+        <div class="media cadre" data-label="Page d’accueil du site E2C Limousin — assets/e2c-accueil.png" style="--fond-media:#FFE08A"><img src="assets/e2c-accueil.png" alt="Page d’accueil du site E2C Limousin" loading="lazy"></div>
+        <figcaption>Page d’accueil du site E2C Limousin</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 02 DÉMARCHE -->
+<section class="p-section" data-l="Section 02 · démarche">
+  <div class="p-grille">
+    <p class="p-etiquette xl">02<small>Démarche</small></p>
+    <div>
+      <h2 class="xl apparait">Améliorer sans tout reconstruire</h2>
+      <ol class="etapes">
+          <li class="etape apparait">
+            <span class="etape-num xl">01</span>
+            <div><h3>Prise en main du site existant</h3><p>Parcours de la structure en place (Qui sommes-nous ?, pages Jeunes et Entreprises, établissements, avantages, cadre de la formation, inscription) pour repérer les contenus à corriger et les zones où des animations apporteraient du rythme.</p></div>
+            <span class="chip">Analyse</span>
+          </li>
+          <li class="etape apparait">
+            <span class="etape-num xl">02</span>
+            <div><h3>Corrections de contenu</h3><p>Correction et mise à jour des textes directement dans WordPress, en gardant une mise en page cohérente et des informations pratiques lisibles sur toutes les pages.</p></div>
+            <span class="chip">Contenus</span>
+          </li>
+          <li class="etape apparait">
+            <span class="etape-num xl">03</span>
+            <div><h3>Ajout et ajustement d’animations</h3><p>Nouvelles animations et réglage de celles déjà présentes, pour guider le regard et dynamiser la navigation tout en gardant l’identité du site et un affichage fluide sur mobile.</p></div>
+            <span class="chip">Animations</span>
+          </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 RÉSULTAT -->
+<section class="p-section" data-l="Section 03 · résultat" style="--fond-media:#FFE08A">
+  <div class="p-grille">
+    <p class="p-etiquette xl">03<small>Résultat</small></p>
+    <div>
+      <h2 class="xl apparait">Le site après intervention</h2>
+      <div class="duo">
+          <figure class="apparait">
+            <div class="media cadre" data-label="Exemple d’animation — assets/e2c-animation.gif"><img src="assets/e2c-animation.gif" alt="Exemple d’animation — E2C Limousin" loading="lazy"></div>
+            <figcaption>Exemple d’animation</figcaption>
+          </figure>
+          <figure class="apparait">
+            <div class="media cadre" data-label="Une page après corrections — assets/e2c-page.png"><img src="assets/e2c-page.png" alt="Une page après corrections — E2C Limousin" loading="lazy"></div>
+            <figcaption>Une page après corrections</figcaption>
+          </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPEL À L’ACTION -->
+<section class="cta apparait" data-l="Appel à l’action">
+  <div>
+    <h2 class="xl">Un projet similaire ?</h2>
+    <p>Je serais ravi d’en discuter : écrivez-moi, on en parle.</p>
+  </div>
+  <a class="btn" href="index.html#contact">Me contacter →</a>
+</section>
+
+<!-- PROJET PRÉCÉDENT / SUIVANT -->
+<nav class="suite" aria-label="Autres projets" data-l="Navigation entre projets">
+  <a href="projet-easymob87.html" style="--f:#E8462A;--c:#FFF6EA">
+    <small><span class="fleche">←</span> Projet précédent</small>
+    <strong class="xl">EasyMob87</strong>
+  </a>
+  <a href="projet-mosandbier.html" style="--f:#12352A;--c:#FFF6EA">
+    <small>Projet suivant <span class="fleche">→</span></small>
+    <strong class="xl">Mos &amp; Bier</strong>
+  </a>
+</nav>
+
+</main>
+
+<footer class="pied" data-l="Footer">
+  <span>© 2026 Florian Denis — <a href="mentions-legales.html">Mentions légales</a></span>
+  <span>Vannes, France</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

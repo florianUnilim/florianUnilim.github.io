@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyMob87 — Florian Denis</title>
+<meta name="description" content="Le site d’un taxi adapté en Haute-Vienne, que j’ai réalisé et intégré.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('fd-vue')==='maquette')document.documentElement.classList.add('wf')}catch(e){}</script>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="nav" data-l="Header">
+  <a href="index.html" class="logo xl">F. Denis</a>
+  <div class="bascule k" role="group" aria-label="Affichage de la page">
+    <button type="button" data-vue="site" aria-pressed="true">Le site</button>
+    <button type="button" data-vue="maquette" aria-pressed="false">Sa maquette</button>
+  </div>
+  <nav aria-label="Navigation principale">
+    <ul class="liens">
+      <li><a class="pill" href="index.html#projets">Projets</a></li>
+      <li><a class="pill" href="index.html#competences">Compétences</a></li>
+      <li><a class="pill plein" href="index.html#contact">Me contacter</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- EN-TÊTE DU PROJET -->
+<section class="p-hero" data-l="En-tête du projet">
+  <nav aria-label="Fil d’Ariane">
+    <ol class="fil">
+      <li><a href="index.html">Accueil</a> ›</li>
+      <li><a href="index.html#projets">Projets</a> ›</li>
+      <li aria-current="page">EasyMob87</li>
+    </ol>
+  </nav>
+  <span class="p-num xl" aria-hidden="true">03</span>
+  <h1 class="p-titre xl">EasyMob87</h1>
+  <p class="p-sous">Le site d’un service de transport adapté</p>
+  <ul class="chips"><li class="chip">Site vitrine</li><li class="chip">Réalisation</li><li class="chip">WordPress</li></ul>
+
+  <div class="p-intro">
+    <div class="p-desc" data-l="Présentation"><!-- [À VÉRIFIER] Le site est crédité à l’agence Crimson Factory : précise ton cadre (stage, alternance, CDD…) dans la fiche technique. --><p>EasyMob87 est un service de transport adapté (TPMR) basé à Veyrac, en Haute-Vienne. Sur réservation et 7j/7, il propose un taxi équipé pour les personnes en fauteuil roulant, la livraison de colis et plis urgents, et le transport avec animaux.</p><p>Au sein de l’agence Crimson Factory, j’ai réalisé et intégré le site, de la mise en page jusqu’à la mise en ligne.</p></div>
+    <aside class="fiche" data-l="Fiche technique">
+      <dl>
+        <!-- [À COMPLÉTER] Remplace « À compléter » (surligné en jaune) par l’année et la durée --><div><dt>Année</dt><dd><span class="a-completer">À compléter</span></dd></div><div><dt>Cadre</dt><dd>Agence Crimson Factory</dd></div><div><dt>Rôle</dt><dd>Réalisation & intégration</dd></div><div><dt>Durée</dt><dd><span class="a-completer">À compléter</span></dd></div>
+        <div><dt>Outils</dt><dd><ul class="chips"><li class="chip">WordPress</li></ul></dd></div>
+        <div><dt>Site</dt><dd><a href="https://easymob87.fr/" target="_blank" rel="noopener">easymob87.fr ↗</a></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- [IMAGE] Couverture — ratio 16:8, largeur conseillée 1920 px -->
+<div class="media couverture" data-l="Image de couverture 16:8" data-label="Image de couverture 16:8 — assets/easymob87-cover.png" style="--fond-media:#F4A08F"><img src="assets/easymob87-cover.png" alt="Page d’accueil du site EasyMob87"></div>
+
+<!-- 01 CONTEXTE -->
+<section class="p-section" data-l="Section 01 · contexte">
+  <div class="p-grille">
+    <p class="p-etiquette xl">01<small>Contexte</small></p>
+    <div>
+      <h2 class="xl apparait">Le problème à résoudre</h2>
+      <div class="prose apparait"><p>Le transport de personnes à mobilité réduite demande avant tout de la confiance. Le site devait <strong>présenter clairement trois services très différents</strong> : taxi adapté, colis urgents et transport animalier.</p><p>Il devait aussi rassurer sur l’équipement du véhicule et l’expérience du chauffeur, et permettre de réserver le plus simplement possible.</p><p>Ma mission : réaliser et intégrer le site vitrine sous WordPress, organiser les contenus pour tous les publics et mettre la réservation en avant sur chaque page.</p></div>
+      <figure class="apparait">
+        <div class="media cadre" data-label="Page d’accueil du site EasyMob87 — assets/easymob87-accueil.png" style="--fond-media:#F4A08F"><img src="assets/easymob87-accueil.png" alt="Page d’accueil du site EasyMob87" loading="lazy"></div>
+        <figcaption>Page d’accueil du site EasyMob87</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 02 DÉMARCHE -->
+<section class="p-section" data-l="Section 02 · démarche">
+  <div class="p-grille">
+    <p class="p-etiquette xl">02<small>Démarche</small></p>
+    <div>
+      <h2 class="xl apparait">Un site simple, clair et rassurant</h2>
+      <ol class="etapes">
+          <li class="etape apparait">
+            <span class="etape-num xl">01</span>
+            <div><h3>Une arborescence courte et directe</h3><p>Une page d’accueil qui résume l’offre, une page par service (Taxi et TPMR, Taxi colis, Taxi animalier) et une page Contact. Chaque service est accessible depuis le menu et depuis des cartes « En savoir + » sur l’accueil.</p></div>
+            <span class="chip">Structure</span>
+          </li>
+          <li class="etape apparait">
+            <span class="etape-num xl">02</span>
+            <div><h3>Mise en page et intégration WordPress</h3><p>Bandeau d’introduction avec bouton de réservation, présentation du chauffeur et du véhicule équipé, cartes des trois services, bloc « Pourquoi choisir EasyMob87 » avec quatre atouts et appel à contact.</p></div>
+            <span class="chip">Intégration</span>
+          </li>
+          <li class="etape apparait">
+            <span class="etape-num xl">03</span>
+            <div><h3>Réservation et affichage sur tous les écrans</h3><p>Des appels à l’action vers le formulaire de contact, des pictogrammes pour faciliter la lecture, et chaque section adaptée au mobile pour réserver facilement depuis un téléphone.</p></div>
+            <span class="chip">Responsive</span>
+          </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 RÉSULTAT -->
+<section class="p-section" data-l="Section 03 · résultat" style="--fond-media:#F4A08F">
+  <div class="p-grille">
+    <p class="p-etiquette xl">03<small>Résultat</small></p>
+    <div>
+      <h2 class="xl apparait">Le site en ligne</h2>
+      <div class="duo">
+          <figure class="apparait">
+            <div class="media cadre" data-label="Les trois services — assets/easymob87-services.png"><img src="assets/easymob87-services.png" alt="Les trois services — EasyMob87" loading="lazy"></div>
+            <figcaption>Les trois services</figcaption>
+          </figure>
+          <figure class="apparait">
+            <div class="media cadre" data-label="La version mobile — assets/easymob87-mobile.png"><img src="assets/easymob87-mobile.png" alt="La version mobile — EasyMob87" loading="lazy"></div>
+            <figcaption>La version mobile</figcaption>
+          </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPEL À L’ACTION -->
+<section class="cta apparait" data-l="Appel à l’action">
+  <div>
+    <h2 class="xl">Un projet similaire ?</h2>
+    <p>Je serais ravi d’en discuter : écrivez-moi, on en parle.</p>
+  </div>
+  <a class="btn" href="index.html#contact">Me contacter →</a>
+</section>
+
+<!-- PROJET PRÉCÉDENT / SUIVANT -->
+<nav class="suite" aria-label="Autres projets" data-l="Navigation entre projets">
+  <a href="projet-gatignol.html" style="--f:#FFF6EA;--c:#12352A">
+    <small><span class="fleche">←</span> Projet précédent</small>
+    <strong class="xl">Gatignol Charpentes</strong>
+  </a>
+  <a href="projet-e2c-limousin.html" style="--f:#FFF6EA;--c:#12352A">
+    <small>Projet suivant <span class="fleche">→</span></small>
+    <strong class="xl">E2C Limousin</strong>
+  </a>
+</nav>
+
+</main>
+
+<footer class="pied" data-l="Footer">
+  <span>© 2026 Florian Denis — <a href="mentions-legales.html">Mentions légales</a></span>
+  <span>Vannes, France</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
