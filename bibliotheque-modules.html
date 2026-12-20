@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliothèque de modules</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf6ea;        /* crème */
+  --panel:#fffaf1;
+  --text:#12332a;      /* vert sapin */
+  --muted:#4d6a61;
+  --border:#12332a;
+  --accent:#e8492e;    /* rouge-orangé */
+  --code:#12332a;
+  --display:"Archivo",system-ui,sans-serif;
+  --script:"Caveat",cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+.display{font-family:var(--display);font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+
+/* Sidebar */
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--bg);border-right:2px solid var(--border);padding:1.6rem 1.1rem}
+.brand{font-size:1.35rem;padding:0 .3rem;margin-bottom:1.4rem;display:flex;align-items:center}
+.brand span{color:var(--accent)}
+.search{position:relative;display:block}
+.search svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);width:16px;color:var(--text)}
+.search input{width:100%;padding:.7rem 1rem .7rem 2.4rem;border:2px solid var(--border);border-radius:999px;font:inherit;font-size:.9rem;background:var(--panel);color:var(--text)}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:none;box-shadow:3px 3px 0 var(--accent)}
+.cats{list-style:none;padding:0;margin:1.3rem 0 0;display:grid;gap:.45rem}
+.cats button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.55rem .6rem .55rem 1rem;border:2px solid var(--border);background:transparent;border-radius:999px;font:inherit;font-size:.9rem;font-weight:600;color:var(--text);cursor:pointer;text-align:left;transition:background .2s,color .2s,transform .2s}
+.cats button:hover{transform:translateX(3px)}
+.cats button.on{background:var(--text);color:var(--bg)}
+.cats .n{font-size:.72rem;background:var(--text);color:var(--bg);min-width:24px;text-align:center;padding:.12rem .45rem;border-radius:999px;font-weight:700}
+.cats button.on .n{background:var(--accent);color:#fff}
+
+/* Main */
+.main{padding:2.5rem 3rem 4rem;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;padding-bottom:2rem;border-bottom:2px solid var(--border)}
+.kicker{font-family:var(--script);font-size:1.6rem;margin:0 0 .4rem;transform:rotate(-1deg);transform-origin:left}
+.top h1{margin:0;font-size:clamp(2.4rem,6vw,4.8rem)}
+.top h1 span{color:var(--accent)}
+.top p.sub{color:var(--text);margin:.9rem 0 0;font-size:1.05rem}
+.count{font-size:.85rem;font-weight:700;color:var(--text);border:2px solid var(--border);padding:.45rem 1rem;border-radius:999px}
+.list{display:grid;gap:1.75rem;margin-top:2.5rem}
+.group-title{font-family:var(--display);font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1;color:var(--text);margin:2rem 0 -.5rem;display:flex;align-items:center;gap:1rem}
+.group-title:first-child{margin-top:0}
+.group-title::before{content:attr(data-n);color:var(--accent)}
+.group-title::after{content:"";flex:1;height:2px;background:var(--border)}
+.empty{text-align:center;padding:4rem 1rem;font-family:var(--script);font-size:1.6rem}
+
+/* Carte module */
+.mod{background:var(--panel);border:2px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.mod:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--accent)}
+.mod__head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.1rem 1.3rem;border-bottom:2px solid var(--border);flex-wrap:wrap}
+.mod__head h3{margin:0;font-size:1.1rem;font-weight:800}
+.mod__head p{margin:.15rem 0 .6rem;color:var(--muted);font-size:.9rem}
+.tags{display:flex;gap:.35rem;flex-wrap:wrap}
+.tag{font-size:.72rem;padding:.12rem .6rem;border-radius:999px;border:1.5px solid var(--border);color:var(--text);font-weight:600}
+.tag.cat{background:var(--accent);border-color:var(--accent);color:#fff}
+.tools{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:2px solid var(--border);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:.38rem .75rem;border-radius:999px;font:inherit;font-size:.82rem;font-weight:700;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:.3rem;transition:background .2s,color .2s}
+.seg button.on{background:var(--text);color:var(--bg)}
+.seg svg{width:15px;height:15px}
+.btn-dark{border:0;background:var(--text);color:var(--bg);padding:.6rem 1.05rem;border-radius:999px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.4rem;box-shadow:4px 4px 0 var(--accent);transition:transform .15s,box-shadow .15s}
+.btn-dark:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent)}
+.btn-dark:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--accent)}
+.btn-dark svg{width:14px;height:14px}
+.stage{background:repeating-conic-gradient(#f6ecdb 0 25%,#fbf3e6 0 50%) 0 0/18px 18px;padding:1rem;display:flex;justify-content:center}
+.frame{width:100%;max-width:100%;transition:width .35s ease;background:#fff;border-radius:12px;overflow:hidden;border:2px solid var(--border)}
+.frame iframe{display:block;width:100%;border:0;background:#f6f7fb}
+
+/* Code */
+.code{background:var(--code)}
+.code[hidden],.stage[hidden]{display:none}
+.code__bar{display:flex;justify-content:space-between;align-items:center;padding:.6rem .8rem;border-bottom:1px solid rgba(253,246,234,.15)}
+.code__tabs{display:flex;gap:.3rem}
+.code__tabs button{background:none;border:1.5px solid transparent;color:rgba(253,246,234,.6);padding:.4rem .85rem;border-radius:999px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.code__tabs button.on{border-color:var(--bg);color:var(--bg)}
+.code__tabs button:disabled{opacity:.3;cursor:default}
+.code__copy{background:var(--accent);color:#fff;border:0;padding:.45rem .95rem;border-radius:999px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.code__copy:hover{filter:brightness(1.08)}
+.code pre{margin:0;padding:1.2rem 1.3rem;max-height:440px;overflow:auto;color:#fdf6ea;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2}
+.code .t{color:#ff8a70}.code .a{color:#f5c77e}.code .s{color:#a7e3c4}.code .k{color:#ff8a70}.code .c{color:#7f9b91;font-style:italic}
+
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%,180%);background:var(--text);color:var(--bg);padding:.75rem 1.4rem;border-radius:999px;font-weight:700;font-size:.9rem;transition:transform .3s;z-index:50;box-shadow:4px 4px 0 var(--accent)}
+.toast.show{transform:translate(-50%,0)}
+
+::selection{background:var(--accent);color:#fff}
+
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:sticky;top:0;height:auto;z-index:5;padding:.9rem 1rem;border-right:0;border-bottom:2px solid var(--border)}
+  .brand{margin-bottom:.7rem;font-size:1.15rem}
+  .cats{display:flex;overflow-x:auto;margin-top:.7rem;gap:.4rem;scrollbar-width:none}
+  .cats button{white-space:nowrap;width:auto}
+  .cats button:hover{transform:none}
+  .main{padding:1.5rem 1rem 3rem}
+  .mod:hover{transform:none;box-shadow:none}
+  .dev{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand display">Modules<span>.</span></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="q" placeholder="Rechercher un module…" aria-label="Rechercher">
+    </label>
+    <ul class="cats" id="cats"></ul>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div>
+        <p class="kicker">Regarde, copie, colle, c'est fini.</p>
+        <h1 class="display" id="title">Tous les <span>modules</span></h1>
+        <p class="sub">Des blocs prêts à l'emploi, rangés par catégorie.</p>
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+<div class="toast" id="toast">Copié !</div>
+
+<script>
+/* =====================================================================
+   BASE DE DONNÉES DES MODULES
+   Pour ajouter un module : ajoute un objet dans le tableau MODULES.
+   { cat, name, desc, tags:[], h (hauteur aperçu), html, css, js }
+   ===================================================================== */
+
+// Placeholder d'image (dégradé). Remplace les .ph par de vraies <img>.
+const PH = '.ph{background:linear-gradient(135deg,hsl(var(--h,250) 75% 65%),hsl(calc(var(--h,250) + 45) 70% 50%))}';
+const CENTER = '.center{min-height:100vh;display:grid;place-items:center;padding:1.5rem}';
+const BTN = '.btn-main{background:#6d5dfc;color:#fff;border:0;padding:.75rem 1.4rem;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;transition:background .2s}.btn-main:hover{background:#5b4bea}.btn-ghost{background:#f3f4f6;color:#111;border:0;padding:.75rem 1.4rem;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}';
+const BASE = '*,*::before,*::after{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2937;background:#f6f7fb;line-height:1.5}img{max-width:100%;display:block}';
+const BOTTOM = 'body{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end}';
+
+const hues = [200, 250, 290, 330, 20, 160, 45, 220, 270, 120, 0, 180];
+
+const MODULES = [
+
+/* ============================ NAVBARS ============================ */
+{
+  cat: 'Navbars', name: 'Navbar simple responsive', desc: 'Logo, liens, bouton d\u2019action et menu burger sur mobile.',
+  tags: ['HTML', 'CSS', 'JS', 'Responsive'], h: 280,
+  html: `<nav class="nav">
+  <a class="logo" href="#">Lorem<span>.</span></a>
+  <ul class="links">
+    <li><a href="#">Ipsum</a></li>
+    <li><a href="#">Dolor</a></li>
+    <li><a href="#">Sit amet</a></li>
+    <li><a href="#">Consectetur</a></li>
+  </ul>
+  <a class="cta" href="#">Adipiscing</a>
+  <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>`,
+  css: '.nav{display:flex;align-items:center;gap:2rem;padding:1rem 2rem;background:#fff;box-shadow:0 1px 0 #e5e7eb;position:relative}.logo{font-weight:800;font-size:1.3rem;color:#111;text-decoration:none}.logo span{color:#6d5dfc}.links{display:flex;gap:1.5rem;list-style:none;padding:0;margin:0 0 0 auto}.links a{color:#4b5563;text-decoration:none;font-weight:500;transition:color .2s}.links a:hover{color:#6d5dfc}.cta{background:#6d5dfc;color:#fff;padding:.6rem 1.2rem;border-radius:8px;text-decoration:none;font-weight:600}.burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer;width:40px;height:40px;flex-direction:column;justify-content:center;align-items:center;gap:5px}.burger span{width:22px;height:2px;background:#111;transition:.3s}@media(max-width:700px){.links,.cta{display:none}.burger{display:flex}.nav.open .links{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#fff;padding:1rem 2rem;gap:1rem;box-shadow:0 10px 20px rgba(0,0,0,.08)}.nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav.open .burger span:nth-child(2){opacity:0}.nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}}',
+  js: `document.querySelector('.burger').addEventListener('click', function () {
+  document.querySelector('.nav').classList.toggle('open');
+});`
+},
+{
+  cat: 'Navbars', name: 'Navbar logo centré (e-commerce)', desc: 'Liens à gauche, logo au centre, recherche et panier à droite.',
+  tags: ['HTML', 'CSS', 'Sombre'], h: 200,
+  html: `<nav class="nav2">
+  <ul class="left">
+    <li><a href="#">Lorem</a></li>
+    <li><a href="#">Ipsum</a></li>
+    <li><a href="#">Dolor</a></li>
+  </ul>
+  <a href="#" class="brand">LOREM</a>
+  <div class="right">
+    <a href="#" class="icon" aria-label="Recherche">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </a>
+    <a href="#" class="icon" aria-label="Panier">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="count">3</span>
+    </a>
+  </div>
+</nav>`,
+  css: '.nav2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.1rem 2rem;background:#111;color:#fff}.nav2 .left{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}.nav2 a{color:#d1d5db;text-decoration:none;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}.nav2 a:hover{color:#fff}.nav2 .brand{font-weight:800;font-size:1.4rem;letter-spacing:.3em;color:#fff}.nav2 .right{display:flex;justify-content:flex-end;gap:.7rem}.nav2 .icon{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#222}.nav2 .icon svg{width:18px;height:18px}.count{position:absolute;top:-4px;right:-4px;background:#f43f5e;color:#fff;font-size:.65rem;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-weight:700;letter-spacing:0}@media(max-width:640px){.nav2 .left{display:none}.nav2{grid-template-columns:1fr auto}.nav2 .brand{letter-spacing:.15em}}',
+  js: ''
+},
+{
+  cat: 'Navbars', name: 'Navbar glassmorphism', desc: 'Barre flottante en pilule, effet verre dépoli sur fond coloré.',
+  tags: ['HTML', 'CSS', 'Tendance'], h: 220,
+  html: `<div class="stage">
+  <nav class="glass">
+    <a href="#" class="logo">◆ Lorem</a>
+    <ul>
+      <li><a href="#" class="active">Ipsum</a></li>
+      <li><a href="#">Dolor</a></li>
+      <li><a href="#">Amet</a></li>
+    </ul>
+    <a href="#" class="btn">Consectetur</a>
+  </nav>
+</div>`,
+  css: '.stage{min-height:100vh;padding:24px;background:linear-gradient(135deg,#6d5dfc,#ec4899 60%,#f59e0b)}.glass{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .5rem .5rem 1.4rem;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,0,0,.12)}.glass .logo{color:#fff;font-weight:800;text-decoration:none}.glass ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}.glass ul a{display:block;padding:.5rem 1rem;border-radius:999px;color:#fff;text-decoration:none;font-weight:500;transition:background .2s}.glass ul a:hover,.glass ul a.active{background:rgba(255,255,255,.25)}.glass .btn{background:#fff;color:#111;padding:.6rem 1.2rem;border-radius:999px;font-weight:600;text-decoration:none}@media(max-width:600px){.glass ul{display:none}}',
+  js: ''
+},
+{
+  cat: 'Navbars', name: 'Navbar avec menu déroulant', desc: 'Sous-menu enrichi (titre et description) au survol ou au focus clavier.',
+  tags: ['HTML', 'CSS', 'Accessible'], h: 340,
+  html: `<nav class="nav4">
+  <a href="#" class="logo">Lorem</a>
+  <ul class="menu">
+    <li><a href="#">Accueil</a></li>
+    <li class="has-dd">
+      <button>Ipsum <span class="chev">▾</span></button>
+      <div class="dd">
+        <a href="#"><strong>Dolor sit</strong><small>Lorem ipsum dolor sit amet</small></a>
+        <a href="#"><strong>Consectetur</strong><small>Adipiscing elit sed do</small></a>
+        <a href="#"><strong>Eiusmod</strong><small>Tempor incididunt ut labore</small></a>
+      </div>
+    </li>
+    <li><a href="#">Amet</a></li>
+  </ul>
+</nav>`,
+  css: '.nav4{display:flex;align-items:center;gap:2rem;padding:1rem 2rem;background:#fff;border-bottom:1px solid #e5e7eb}.nav4 .logo{font-weight:800;font-size:1.2rem;color:#111;text-decoration:none}.menu{display:flex;gap:.3rem;list-style:none;margin:0;padding:0}.menu>li>a,.menu button{display:flex;align-items:center;gap:.3rem;padding:.5rem .9rem;border-radius:8px;color:#374151;text-decoration:none;font:inherit;font-weight:500;background:none;border:0;cursor:pointer}.menu>li>a:hover,.menu button:hover{background:#f3f4f6}.has-dd{position:relative}.chev{font-size:.7rem;transition:transform .2s}.dd{position:absolute;top:calc(100% + 8px);left:0;width:260px;background:#fff;border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,.12);padding:.5rem;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}.has-dd:hover .dd,.has-dd:focus-within .dd{opacity:1;visibility:visible;transform:none}.has-dd:hover .chev,.has-dd:focus-within .chev{transform:rotate(180deg)}.dd a{display:block;padding:.7rem .8rem;border-radius:8px;text-decoration:none}.dd a:hover{background:#f5f3ff}.dd strong{display:block;color:#111;font-size:.92rem}.dd small{color:#6b7280}',
+  js: ''
+},
+
+/* ======================= POPUPS & MODALES ======================== */
+{
+  cat: 'Popups & modales', name: 'Modale classique', desc: 'Fond flouté, fermeture par la croix, le fond ou la touche Échap.',
+  tags: ['HTML', 'CSS', 'JS', 'Accessible'], h: 420,
+  html: `<div class="center">
+  <button class="btn-main" data-open="modal1">Ouvrir la modale</button>
+</div>
+
+<div class="modal" id="modal1" aria-hidden="true">
+  <div class="modal__overlay" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="m1-title">
+    <button class="modal__x" data-close aria-label="Fermer">×</button>
+    <h2 id="m1-title">Lorem ipsum dolor</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <div class="modal__actions">
+      <button class="btn-ghost" data-close>Annuler</button>
+      <button class="btn-main" data-close>Confirmer</button>
+    </div>
+  </div>
+</div>`,
+  css: CENTER + BTN + '.modal{position:fixed;inset:0;display:grid;place-items:center;padding:1rem;visibility:hidden;opacity:0;transition:.25s}.modal.is-open{visibility:visible;opacity:1}.modal__overlay{position:absolute;inset:0;background:rgba(17,24,39,.55);backdrop-filter:blur(3px)}.modal__box{position:relative;background:#fff;border-radius:16px;padding:2rem;max-width:440px;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.25);transform:translateY(20px) scale(.97);transition:.25s}.modal.is-open .modal__box{transform:none}.modal__box h2{margin:0 0 .6rem;font-size:1.35rem}.modal__box p{color:#6b7280;margin:0 0 1.5rem}.modal__x{position:absolute;top:.8rem;right:.8rem;width:34px;height:34px;border-radius:50%;border:0;background:#f3f4f6;font-size:1.3rem;cursor:pointer;line-height:1}.modal__actions{display:flex;justify-content:flex-end;gap:.6rem}',
+  js: `document.querySelectorAll('[data-open]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.getElementById(btn.dataset.open).classList.add('is-open');
+  });
+});
+document.querySelectorAll('.modal [data-close]').forEach(function (el) {
+  el.addEventListener('click', function () {
+    el.closest('.modal').classList.remove('is-open');
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal.is-open').forEach(function (m) { m.classList.remove('is-open'); });
+  }
+});`
+},
+{
+  cat: 'Popups & modales', name: 'Bannière cookies', desc: 'Bandeau en bas d\u2019écran avec Accepter / Refuser.',
+  tags: ['HTML', 'CSS', 'JS', 'RGPD'], h: 300,
+  html: `<div class="center"><button class="reset">Réafficher la bannière</button></div>
+
+<div class="cookie" id="cookie">
+  <div class="cookie__icon">🍪</div>
+  <p><strong>Lorem ipsum cookies.</strong> Dolor sit amet, consectetur adipiscing elit. <a href="#">En savoir plus</a></p>
+  <div class="cookie__btns">
+    <button class="c-no">Refuser</button>
+    <button class="c-yes">Accepter</button>
+  </div>
+</div>`,
+  css: CENTER + '.reset{background:#fff;border:1px solid #d1d5db;padding:.6rem 1.1rem;border-radius:8px;cursor:pointer;font:inherit}.cookie{position:fixed;left:1rem;right:1rem;bottom:1rem;max-width:720px;margin:0 auto;display:flex;align-items:center;gap:1rem;background:#111827;color:#e5e7eb;padding:1rem 1.25rem;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.25);transition:transform .4s,opacity .4s}.cookie.hide{transform:translateY(150%);opacity:0}.cookie p{margin:0;font-size:.9rem;flex:1}.cookie a{color:#a5b4fc}.cookie__icon{font-size:1.8rem}.cookie__btns{display:flex;gap:.5rem}.cookie button{border:0;padding:.6rem 1.1rem;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}.c-no{background:#374151;color:#fff}.c-yes{background:#6d5dfc;color:#fff}@media(max-width:600px){.cookie{flex-direction:column;text-align:center}}',
+  js: `/* En production : enregistre le choix avec localStorage et ne charge les scripts que si accepte */
+var cookie = document.getElementById('cookie');
+document.querySelectorAll('.cookie button').forEach(function (b) {
+  b.addEventListener('click', function () { cookie.classList.add('hide'); });
+});
+document.querySelector('.reset').addEventListener('click', function () {
+  cookie.classList.remove('hide');
+});`
+},
+{
+  cat: 'Popups & modales', name: 'Popup newsletter', desc: 'S\u2019ouvre automatiquement, image + formulaire d\u2019inscription.',
+  tags: ['HTML', 'CSS', 'JS', 'Marketing'], h: 480,
+  html: `<div class="center"><button class="btn-main open-nl">Ouvrir la popup</button></div>
+
+<div class="nl" id="nl">
+  <div class="nl__box">
+    <div class="nl__img ph" style="--h:260"></div>
+    <div class="nl__content">
+      <button class="nl__x" aria-label="Fermer">×</button>
+      <span class="nl__tag">-10% offert</span>
+      <h2>Lorem ipsum newsletter</h2>
+      <p>Dolor sit amet, consectetur adipiscing elit. Recevez nos nouveautés en avant-première.</p>
+      <form class="nl__form">
+        <input type="email" placeholder="votre@email.com" required>
+        <button>S'inscrire</button>
+      </form>
+      <small>Pas de spam. Désinscription en un clic.</small>
+    </div>
+  </div>
+</div>`,
+  css: PH + CENTER + BTN + '.nl{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:1rem;opacity:0;visibility:hidden;transition:.3s}.nl.show{opacity:1;visibility:visible}.nl__box{display:grid;grid-template-columns:1fr 1.2fr;max-width:640px;width:100%;background:#fff;border-radius:18px;overflow:hidden;transform:scale(.92);transition:.3s}.nl.show .nl__box{transform:none}.nl__img{min-height:300px}.nl__content{position:relative;padding:2rem}.nl__x{position:absolute;top:.6rem;right:.8rem;border:0;background:none;font-size:1.6rem;cursor:pointer;color:#9ca3af}.nl__tag{display:inline-block;background:#fef3c7;color:#92400e;font-weight:700;font-size:.75rem;padding:.25rem .6rem;border-radius:999px}.nl h2{margin:.7rem 0 .4rem;font-size:1.4rem}.nl p{color:#6b7280;font-size:.92rem;margin:0 0 1.2rem}.nl__form{display:flex;flex-direction:column;gap:.5rem}.nl__form input{padding:.75rem 1rem;border:1.5px solid #e5e7eb;border-radius:10px;font:inherit}.nl__form input:focus{outline:none;border-color:#6d5dfc}.nl__form button{background:#111;color:#fff;border:0;padding:.8rem;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}.nl small{display:block;margin-top:.7rem;color:#9ca3af;font-size:.75rem}@media(max-width:560px){.nl__box{grid-template-columns:1fr}.nl__img{min-height:110px}}',
+  js: `var nl = document.getElementById('nl');
+setTimeout(function () { nl.classList.add('show'); }, 800);
+document.querySelector('.open-nl').addEventListener('click', function () { nl.classList.add('show'); });
+document.querySelector('.nl__x').addEventListener('click', function () { nl.classList.remove('show'); });
+nl.addEventListener('click', function (e) { if (e.target === nl) nl.classList.remove('show'); });
+document.querySelector('.nl__form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  this.innerHTML = '<p style="color:#16a34a;font-weight:600">Merci, c’est noté !</p>';
+});`
+},
+{
+  cat: 'Popups & modales', name: 'Notifications toast', desc: 'Petites notifications empilées qui disparaissent toutes seules.',
+  tags: ['HTML', 'CSS', 'JS'], h: 340,
+  html: `<div class="center">
+  <div class="btns">
+    <button data-t="success">Succès</button>
+    <button data-t="error">Erreur</button>
+    <button data-t="info">Info</button>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>`,
+  css: CENTER + '.btns{display:flex;gap:.6rem;flex-wrap:wrap}.btns button{border:0;padding:.7rem 1.2rem;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;color:#fff}[data-t=success]{background:#16a34a}[data-t=error]{background:#dc2626}[data-t=info]{background:#2563eb}.toasts{position:fixed;top:1rem;right:1rem;display:flex;flex-direction:column;gap:.6rem;z-index:10}.toast{display:flex;align-items:flex-start;gap:.75rem;width:300px;max-width:calc(100vw - 2rem);background:#fff;border-radius:12px;padding:.9rem 1rem;box-shadow:0 12px 30px rgba(0,0,0,.15);border-left:4px solid var(--c);animation:tin .35s ease}.toast.out{animation:tout .3s ease forwards}.toast__ico{width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.8rem;flex-shrink:0;font-weight:700}.toast strong{display:block;font-size:.92rem}.toast p{margin:0;font-size:.85rem;color:#6b7280}@keyframes tin{from{opacity:0;transform:translateX(40px)}}@keyframes tout{to{opacity:0;transform:translateX(40px)}}',
+  js: `var cfg = {
+  success: ['#16a34a', '✓', 'Lorem réussi'],
+  error:   ['#dc2626', '!', 'Ipsum erreur'],
+  info:    ['#2563eb', 'i', 'Dolor info']
+};
+function toast(type) {
+  var c = cfg[type];
+  var t = document.createElement('div');
+  t.className = 'toast';
+  t.style.setProperty('--c', c[0]);
+  t.innerHTML = '<span class="toast__ico">' + c[1] + '</span><div><strong>' + c[2] + '</strong><p>Lorem ipsum dolor sit amet consectetur.</p></div>';
+  document.getElementById('toasts').appendChild(t);
+  setTimeout(function () {
+    t.classList.add('out');
+    setTimeout(function () { t.remove(); }, 300);
+  }, 3000);
+}
+document.querySelectorAll('[data-t]').forEach(function (b) {
+  b.addEventListener('click', function () { toast(b.dataset.t); });
+});`
+},
+{
+  cat: 'Popups & modales', name: 'Panneau latéral (drawer)', desc: 'Panneau qui glisse depuis la droite, idéal pour un panier ou des filtres.',
+  tags: ['HTML', 'CSS', 'JS', 'E-commerce'], h: 420,
+  html: `<div class="center"><button class="btn-main open-dr">Ouvrir le panneau</button></div>
+
+<div class="drawer-bg" id="drbg"></div>
+<aside class="drawer">
+  <div class="drawer__head">
+    <h3>Lorem ipsum</h3>
+    <button class="dr-x" aria-label="Fermer">×</button>
+  </div>
+  <ul class="drawer__list">
+    <li>Lorem ipsum <span>12 €</span></li>
+    <li>Dolor sit amet <span>24 €</span></li>
+    <li>Consectetur <span>8 €</span></li>
+  </ul>
+  <div class="drawer__foot">
+    <div class="total">Total <strong>44 €</strong></div>
+    <button class="btn-main">Valider</button>
+  </div>
+</aside>`,
+  css: CENTER + BTN + '.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:.3s}.drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,90vw);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);box-shadow:-10px 0 30px rgba(0,0,0,.1)}body.dr-open .drawer-bg{opacity:1;visibility:visible}body.dr-open .drawer{transform:none}.drawer__head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid #eee}.drawer__head h3{margin:0}.dr-x{border:0;background:#f3f4f6;width:34px;height:34px;border-radius:50%;font-size:1.3rem;cursor:pointer}.drawer__list{list-style:none;margin:0;padding:1rem 1.4rem;flex:1}.drawer__list li{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px dashed #e5e7eb}.drawer__list span{font-weight:600}.drawer__foot{padding:1.2rem 1.4rem;border-top:1px solid #eee}.total{display:flex;justify-content:space-between;margin-bottom:1rem}.drawer__foot .btn-main{width:100%}',
+  js: `function toggleDrawer(open) { document.body.classList.toggle('dr-open', open); }
+document.querySelector('.open-dr').addEventListener('click', function () { toggleDrawer(true); });
+document.querySelector('.dr-x').addEventListener('click', function () { toggleDrawer(false); });
+document.getElementById('drbg').addEventListener('click', function () { toggleDrawer(false); });`
+},
+
+/* ======================== GRILLES D'IMAGES ======================= */
+{
+  cat: 'Grilles d\u2019images', name: 'Grille uniforme avec légendes', desc: 'Grille auto-responsive, chaque image avec titre et sous-titre.',
+  tags: ['HTML', 'CSS', 'Responsive'], h: 560,
+  html: `<section class="grid-wrap">
+  <div class="grid">
+${hues.slice(0, 6).map(h => `    <figure>
+      <div class="ph" style="--h:${h}"></div>
+      <figcaption><strong>Lorem ipsum</strong><span>Dolor sit amet</span></figcaption>
+    </figure>`).join('\n')}
+  </div>
+</section>`,
+  css: PH + '.grid-wrap{padding:2rem}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.25rem}.grid figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s}.grid figure:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.12)}.grid .ph{aspect-ratio:4/3}.grid figcaption{padding:.8rem 1rem}.grid strong{display:block}.grid span{font-size:.85rem;color:#6b7280}',
+  js: ''
+},
+{
+  cat: 'Grilles d\u2019images', name: 'Grille masonry', desc: 'Images de hauteurs différentes empilées façon Pinterest, 100 % CSS.',
+  tags: ['HTML', 'CSS', 'Sans JS'], h: 560,
+  html: `<div class="masonry">
+${[220,140,300,180,260,160,200,280,150,240,190,230].map((ht, i) => `  <div class="item ph" style="--h:${hues[i]};height:${ht}px"></div>`).join('\n')}
+</div>`,
+  css: PH + '.masonry{columns:4 170px;column-gap:1rem;padding:1.5rem}.masonry .item{break-inside:avoid;margin-bottom:1rem;border-radius:12px;transition:transform .3s,filter .3s}.masonry .item:hover{transform:scale(1.02);filter:brightness(1.08)}',
+  js: ''
+},
+{
+  cat: 'Grilles d\u2019images', name: 'Grille avec infos au survol', desc: 'Dégradé et texte qui apparaissent au survol, toujours visibles sur mobile.',
+  tags: ['HTML', 'CSS', 'Portfolio'], h: 540,
+  html: `<div class="ov-grid">
+${hues.slice(0, 6).map(h => `  <a href="#" class="ov ph" style="--h:${h}">
+    <div class="ov__info"><span class="ov__cat">Lorem</span><h3>Ipsum dolor sit</h3></div>
+  </a>`).join('\n')}
+</div>`,
+  css: PH + '.ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1.5rem}.ov{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;display:block;color:#fff;text-decoration:none}.ov::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 60%);opacity:0;transition:.35s}.ov__info{position:absolute;left:1rem;right:1rem;bottom:1rem;z-index:1;transform:translateY(20px);opacity:0;transition:.35s}.ov:hover::after{opacity:1}.ov:hover .ov__info{transform:none;opacity:1}.ov__cat{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;background:rgba(255,255,255,.2);padding:.2rem .5rem;border-radius:4px}.ov h3{margin:.4rem 0 0;font-size:1.05rem}@media(max-width:600px){.ov-grid{grid-template-columns:repeat(2,1fr)}.ov::after,.ov__info{opacity:1;transform:none}}',
+  js: ''
+},
+{
+  cat: 'Grilles d\u2019images', name: 'Galerie + lightbox', desc: 'Clic sur une image pour l\u2019agrandir, flèches et clavier pour naviguer.',
+  tags: ['HTML', 'CSS', 'JS', 'Clavier'], h: 480,
+  html: `<div class="gal">
+${hues.slice(0, 8).map((h, i) => `  <button class="gal__item ph" style="--h:${h}" aria-label="Image ${i + 1}"></button>`).join('\n')}
+</div>
+
+<div class="lb" id="lb">
+  <button class="lb__x" aria-label="Fermer">×</button>
+  <button class="lb__nav lb__prev" aria-label="Précédente">‹</button>
+  <div class="lb__img ph"></div>
+  <button class="lb__nav lb__next" aria-label="Suivante">›</button>
+  <div class="lb__count"></div>
+</div>`,
+  css: PH + '.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;padding:1.5rem}.gal__item{aspect-ratio:1;border:0;border-radius:10px;cursor:zoom-in;transition:opacity .2s,transform .2s}.gal__item:hover{opacity:.85;transform:scale(.98)}.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.3s}.lb.open{opacity:1;visibility:visible}.lb__img{width:min(75vw,560px);aspect-ratio:4/3;border-radius:12px}.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:1.6rem;cursor:pointer}.lb button:hover{background:rgba(255,255,255,.25)}.lb__x{top:1rem;right:1rem}.lb__nav{top:50%;transform:translateY(-50%)}.lb__prev{left:1rem}.lb__next{right:1rem}.lb__count{position:absolute;bottom:1rem;color:#fff;font-size:.9rem;opacity:.8}@media(max-width:600px){.gal{grid-template-columns:repeat(3,1fr)}}',
+  js: `/* Avec de vraies images : mets des <img> dans .gal__item et change le src de .lb__img */
+var items = [].slice.call(document.querySelectorAll('.gal__item'));
+var lb = document.getElementById('lb');
+var img = lb.querySelector('.lb__img');
+var counter = lb.querySelector('.lb__count');
+var cur = 0;
+
+function show(i) {
+  cur = (i + items.length) % items.length;
+  img.style.setProperty('--h', items[cur].style.getPropertyValue('--h'));
+  counter.textContent = (cur + 1) + ' / ' + items.length;
+  lb.classList.add('open');
+}
+items.forEach(function (it, i) { it.addEventListener('click', function () { show(i); }); });
+lb.querySelector('.lb__prev').addEventListener('click', function () { show(cur - 1); });
+lb.querySelector('.lb__next').addEventListener('click', function () { show(cur + 1); });
+lb.querySelector('.lb__x').addEventListener('click', function () { lb.classList.remove('open'); });
+document.addEventListener('keydown', function (e) {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') lb.classList.remove('open');
+  if (e.key === 'ArrowLeft') show(cur - 1);
+  if (e.key === 'ArrowRight') show(cur + 1);
+});`
+},
+{
+  cat: 'Grilles d\u2019images', name: 'Bento grid', desc: 'Grille asymétrique en blocs de tailles différentes, très tendance.',
+  tags: ['HTML', 'CSS', 'Tendance'], h: 560,
+  html: `<div class="bento">
+  <div class="b b1 ph" style="--h:250"><span>Lorem ipsum</span><h3>Dolor sit amet consectetur</h3></div>
+  <div class="b b2 ph" style="--h:330"><h3>Adipiscing</h3></div>
+  <div class="b b3"><strong>98%</strong><p>Lorem ipsum dolor</p></div>
+  <div class="b b4 ph" style="--h:160"><h3>Sed do eiusmod</h3></div>
+  <div class="b b5 ph" style="--h:20"><span>Tempor</span><h3>Incididunt ut labore et dolore</h3></div>
+</div>`,
+  css: PH + '.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:140px;gap:1rem;padding:1.5rem}.b{border-radius:18px;padding:1.2rem;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:transform .3s}.b:hover{transform:scale(.985)}.b h3{margin:0;font-size:1.1rem}.b span{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;opacity:.85}.b1{grid-column:span 2;grid-row:span 2}.b1 h3{font-size:1.6rem}.b2{grid-column:span 2}.b3{background:#111;justify-content:center}.b3 strong{font-size:2.4rem;line-height:1}.b3 p{margin:.3rem 0 0;opacity:.7;font-size:.9rem}.b5{grid-column:span 4}@media(max-width:640px){.bento{grid-template-columns:1fr 1fr}.b1,.b2,.b5{grid-column:span 2}}',
+  js: ''
+},
+
+/* ============================= HEROS ============================= */
+{
+  cat: 'Heros', name: 'Hero centré avec dégradé', desc: 'Grand titre centré, texte en dégradé, deux boutons d\u2019action.',
+  tags: ['HTML', 'CSS', 'Landing'], h: 500,
+  html: `<section class="hero1">
+  <span class="pill">✨ Lorem ipsum 2.0</span>
+  <h1>Lorem ipsum dolor <span>sit amet</span> consectetur</h1>
+  <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+  <div class="actions">
+    <a href="#" class="b-main">Commencer</a>
+    <a href="#" class="b-sec">En savoir plus →</a>
+  </div>
+</section>`,
+  css: '.hero1{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem;background:radial-gradient(circle at 20% 20%,#ede9fe,transparent 40%),radial-gradient(circle at 80% 80%,#fce7f3,transparent 40%),#fff}.pill{background:#fff;border:1px solid #e5e7eb;padding:.35rem .9rem;border-radius:999px;font-size:.85rem;box-shadow:0 2px 8px rgba(0,0,0,.05)}.hero1 h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.1;margin:1.2rem 0 1rem;max-width:780px;letter-spacing:-.02em}.hero1 h1 span{background:linear-gradient(90deg,#6d5dfc,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}.hero1 p{color:#6b7280;max-width:560px;font-size:1.1rem;margin:0 0 2rem}.actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}.b-main{background:#111;color:#fff;padding:.9rem 1.6rem;border-radius:12px;text-decoration:none;font-weight:600;transition:transform .2s}.b-main:hover{transform:translateY(-2px)}.b-sec{color:#111;padding:.9rem 1.2rem;text-decoration:none;font-weight:600}',
+  js: ''
+},
+{
+  cat: 'Heros', name: 'Hero split avec image', desc: 'Texte + formulaire à gauche, visuel avec carte flottante à droite.',
+  tags: ['HTML', 'CSS', 'Landing', 'Responsive'], h: 560,
+  html: `<section class="hero2">
+  <div>
+    <span class="eyebrow">Lorem ipsum</span>
+    <h1>Dolor sit amet, consectetur adipiscing.</h1>
+    <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.</p>
+    <form class="hero2__form">
+      <input type="email" placeholder="Votre email">
+      <button>Essayer</button>
+    </form>
+    <div class="avatars">
+      <span class="ph" style="--h:10"></span><span class="ph" style="--h:120"></span><span class="ph" style="--h:200"></span><span class="ph" style="--h:300"></span>
+      <small>+2 000 lorem ipsum</small>
+    </div>
+  </div>
+  <div class="hero2__img ph" style="--h:220">
+    <div class="float-card"><strong>+128%</strong><small>Lorem ipsum</small></div>
+  </div>
+</section>`,
+  css: PH + '.hero2{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:3rem;min-height:100vh;background:#fff}.eyebrow{color:#6d5dfc;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}.hero2 h1{font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;margin:.8rem 0 1rem}.hero2 p{color:#6b7280;margin:0 0 1.6rem}.hero2__form{display:flex;gap:.5rem;background:#f3f4f6;padding:.4rem;border-radius:12px;max-width:420px}.hero2__form input{flex:1;border:0;background:none;padding:.6rem .8rem;font:inherit;outline:none;min-width:0}.hero2__form button{background:#6d5dfc;color:#fff;border:0;padding:.7rem 1.2rem;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}.avatars{display:flex;align-items:center;margin-top:1.5rem}.avatars .ph{width:36px;height:36px;border-radius:50%;border:3px solid #fff;margin-left:-10px}.avatars .ph:first-child{margin-left:0}.avatars small{margin-left:.8rem;color:#6b7280}.hero2__img{border-radius:24px;aspect-ratio:4/5;position:relative}.float-card{position:absolute;left:-1.5rem;bottom:2rem;background:#fff;padding:1rem 1.3rem;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.15)}.float-card strong{display:block;font-size:1.5rem;color:#16a34a}.float-card small{color:#6b7280}@media(max-width:760px){.hero2{grid-template-columns:1fr;padding:2rem 1.5rem}.hero2__img{aspect-ratio:16/10}.float-card{left:1rem}}',
+  js: ''
+},
+
+/* ============================= CARTES ============================ */
+{
+  cat: 'Cartes', name: 'Cartes article / blog', desc: 'Image, catégorie, date, extrait et lien. Effet de levée au survol.',
+  tags: ['HTML', 'CSS', 'Blog'], h: 520,
+  html: `<section class="posts">
+${[200, 290, 20].map(h => `  <article class="post">
+    <div class="post__img ph" style="--h:${h}"><span class="post__cat">Lorem</span></div>
+    <div class="post__body">
+      <time>12 déc. 2026 · 5 min</time>
+      <h3>Lorem ipsum dolor sit amet consectetur</h3>
+      <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a href="#">Lire la suite →</a>
+    </div>
+  </article>`).join('\n')}
+</section>`,
+  css: PH + '.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;padding:2rem}.post{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:.3s}.post:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.1)}.post__img{aspect-ratio:16/10;position:relative}.post__cat{position:absolute;top:1rem;left:1rem;background:#fff;padding:.25rem .7rem;border-radius:999px;font-size:.75rem;font-weight:700}.post__body{padding:1.3rem}.post time{font-size:.8rem;color:#9ca3af}.post h3{margin:.4rem 0 .5rem;font-size:1.1rem;line-height:1.3}.post p{color:#6b7280;font-size:.9rem;margin:0 0 1rem}.post a{color:#6d5dfc;font-weight:600;text-decoration:none;font-size:.9rem}',
+  js: ''
+},
+{
+  cat: 'Cartes', name: 'Cartes tarifs', desc: 'Trois offres, la formule populaire mise en avant, bascule mensuel / annuel.',
+  tags: ['HTML', 'CSS', 'JS', 'SaaS'], h: 600,
+  html: `<section class="pricing">
+  <div class="switch">
+    <span>Mensuel</span>
+    <button class="sw" aria-label="Basculer en annuel"><i></i></button>
+    <span>Annuel <em>-20%</em></span>
+  </div>
+  <div class="plans">
+    <div class="plan">
+      <h3>Lorem</h3><p class="desc">Dolor sit amet</p>
+      <div class="price"><span data-m="9" data-y="7">9</span>€<small>/mois</small></div>
+      <ul><li>✓ Lorem ipsum dolor</li><li>✓ Sit amet consectetur</li><li>✓ Adipiscing elit</li></ul>
+      <a href="#" class="p-btn">Choisir</a>
+    </div>
+    <div class="plan pop">
+      <span class="badge">Populaire</span>
+      <h3>Ipsum</h3><p class="desc">Consectetur adipiscing</p>
+      <div class="price"><span data-m="29" data-y="23">29</span>€<small>/mois</small></div>
+      <ul><li>✓ Tout Lorem, plus :</li><li>✓ Sed do eiusmod</li><li>✓ Tempor incididunt</li><li>✓ Ut labore et dolore</li></ul>
+      <a href="#" class="p-btn">Choisir</a>
+    </div>
+    <div class="plan">
+      <h3>Dolor</h3><p class="desc">Magna aliqua</p>
+      <div class="price"><span data-m="79" data-y="63">79</span>€<small>/mois</small></div>
+      <ul><li>✓ Tout Ipsum, plus :</li><li>✓ Ut enim ad minim</li><li>✓ Quis nostrud</li></ul>
+      <a href="#" class="p-btn">Choisir</a>
+    </div>
+  </div>
+</section>`,
+  css: '.pricing{padding:2rem 1.5rem;text-align:center}.switch{display:inline-flex;align-items:center;gap:.8rem;margin-bottom:2.2rem;font-weight:500}.switch em{font-style:normal;background:#dcfce7;color:#166534;font-size:.75rem;padding:.15rem .5rem;border-radius:999px;font-weight:700}.sw{width:48px;height:26px;border-radius:999px;border:0;background:#d1d5db;position:relative;cursor:pointer;transition:.3s}.sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s}.sw.on{background:#6d5dfc}.sw.on i{left:25px}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;max-width:900px;margin:0 auto;align-items:center}.plan{background:#fff;border-radius:18px;padding:2rem 1.5rem;text-align:left;border:1px solid #e5e7eb;position:relative}.plan.pop{background:#111;color:#fff;border:0;transform:scale(1.04);box-shadow:0 25px 50px rgba(0,0,0,.2)}.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#6d5dfc,#ec4899);color:#fff;font-size:.75rem;font-weight:700;padding:.3rem .9rem;border-radius:999px}.plan h3{margin:0}.desc{color:#9ca3af;font-size:.88rem;margin:.2rem 0 1.2rem}.price{font-size:2.6rem;font-weight:800;margin-bottom:1.2rem}.price small{font-size:.9rem;font-weight:500;color:#9ca3af}.plan ul{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.6rem;font-size:.92rem}.p-btn{display:block;text-align:center;padding:.8rem;border-radius:10px;background:#f3f4f6;color:#111;text-decoration:none;font-weight:600}.pop .p-btn{background:#6d5dfc;color:#fff}@media(max-width:760px){.plans{grid-template-columns:1fr}.plan.pop{transform:none}}',
+  js: `var sw = document.querySelector('.sw');
+sw.addEventListener('click', function () {
+  sw.classList.toggle('on');
+  var yearly = sw.classList.contains('on');
+  document.querySelectorAll('[data-m]').forEach(function (el) {
+    el.textContent = yearly ? el.dataset.y : el.dataset.m;
+  });
+});`
+},
+{
+  cat: 'Cartes', name: 'Carte profil', desc: 'Couverture, avatar, stats et bouton Suivre interactif.',
+  tags: ['HTML', 'CSS', 'JS'], h: 520,
+  html: `<div class="center">
+  <div class="profile">
+    <div class="profile__cover ph" style="--h:280"></div>
+    <div class="profile__avatar ph" style="--h:20"></div>
+    <h3>Lorem Ipsum</h3>
+    <p class="role">Dolor sit amet · Paris</p>
+    <p class="bio">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+    <div class="profile__stats">
+      <div><strong>248</strong><span>Lorem</span></div>
+      <div><strong>12k</strong><span>Ipsum</span></div>
+      <div><strong>4.9</strong><span>Dolor</span></div>
+    </div>
+    <div class="profile__btns">
+      <button class="follow">Suivre</button>
+      <button class="msg">Message</button>
+    </div>
+  </div>
+</div>`,
+  css: PH + CENTER + '.profile{width:320px;max-width:100%;background:#fff;border-radius:20px;overflow:hidden;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.08);padding-bottom:1.5rem}.profile__cover{height:100px}.profile__avatar{width:88px;height:88px;border-radius:50%;border:4px solid #fff;margin:-44px auto .6rem}.profile h3{margin:0}.role{color:#6d5dfc;font-size:.85rem;font-weight:600;margin:.2rem 0 .8rem}.bio{color:#6b7280;font-size:.9rem;padding:0 1.5rem;margin:0 0 1.2rem}.profile__stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #f3f4f6;border-bottom:1px solid #f3f4f6;padding:.9rem 0;margin-bottom:1.2rem}.profile__stats strong{display:block;font-size:1.1rem}.profile__stats span{font-size:.75rem;color:#9ca3af}.profile__btns{display:flex;gap:.6rem;padding:0 1.5rem}.profile__btns button{flex:1;padding:.7rem;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;border:0;transition:.2s}.follow{background:#6d5dfc;color:#fff}.follow.on{background:#e5e7eb;color:#111}.msg{background:#f3f4f6}',
+  js: `var f = document.querySelector('.follow');
+f.addEventListener('click', function () {
+  f.classList.toggle('on');
+  f.textContent = f.classList.contains('on') ? 'Abonné ✓' : 'Suivre';
+});`
+},
+{
+  cat: 'Cartes', name: 'Cartes témoignages', desc: 'Avis clients avec étoiles, citation et auteur.',
+  tags: ['HTML', 'CSS'], h: 400,
+  html: `<section class="testi">
+${[[30, 'Lorem Ipsum', 'CEO, Dolor'], [200, 'Sit Amet', 'Fondatrice, Elit'], [300, 'Consectetur A.', 'Designer, Tempor']].map(([h, n, r]) => `  <figure class="t">
+    <div class="stars">★★★★★</div>
+    <blockquote>« Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore. »</blockquote>
+    <figcaption>
+      <span class="ph" style="--h:${h}"></span>
+      <div><strong>${n}</strong><small>${r}</small></div>
+    </figcaption>
+  </figure>`).join('\n')}
+</section>`,
+  css: PH + '.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;padding:2rem}.t{margin:0;background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 4px 20px rgba(0,0,0,.05);display:flex;flex-direction:column}.stars{color:#f59e0b;letter-spacing:.1em}.t blockquote{margin:.8rem 0 1.3rem;color:#374151;flex:1}.t figcaption{display:flex;align-items:center;gap:.7rem}.t figcaption .ph{width:42px;height:42px;border-radius:50%;flex-shrink:0}.t strong{display:block;font-size:.92rem}.t small{color:#9ca3af}',
+  js: ''
+},
+
+/* ============================ BOUTONS ============================ */
+{
+  cat: 'Boutons', name: 'Kit de boutons', desc: 'Primaire, secondaire, contour, fantôme, danger, tailles, icône, désactivé.',
+  tags: ['HTML', 'CSS', 'Design system'], h: 280,
+  html: `<div class="btn-set">
+  <button class="b b-primary">Primaire</button>
+  <button class="b b-secondary">Secondaire</button>
+  <button class="b b-outline">Contour</button>
+  <button class="b b-ghost">Fantôme</button>
+  <button class="b b-danger">Danger</button>
+  <button class="b b-primary b-sm">Petit</button>
+  <button class="b b-primary b-lg">Grand</button>
+  <button class="b b-primary b-pill">Pilule</button>
+  <button class="b b-primary b-icon" aria-label="Ajouter">+</button>
+  <button class="b b-primary" disabled>Désactivé</button>
+</div>`,
+  css: '.btn-set{min-height:100vh;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:center;padding:2rem}.b{font:inherit;font-weight:600;border:2px solid transparent;padding:.7rem 1.3rem;border-radius:10px;cursor:pointer;transition:.2s}.b:active{transform:scale(.97)}.b-primary{background:#6d5dfc;color:#fff}.b-primary:hover{background:#5b4bea}.b-secondary{background:#111;color:#fff}.b-outline{border-color:#6d5dfc;color:#6d5dfc;background:transparent}.b-outline:hover{background:#6d5dfc;color:#fff}.b-ghost{background:transparent;color:#374151}.b-ghost:hover{background:#eceef3}.b-danger{background:#fee2e2;color:#b91c1c}.b-danger:hover{background:#fecaca}.b-sm{padding:.4rem .8rem;font-size:.85rem}.b-lg{padding:1rem 1.8rem;font-size:1.1rem}.b-pill{border-radius:999px}.b-icon{width:44px;height:44px;padding:0;border-radius:50%;font-size:1.3rem}.b:disabled{opacity:.45;cursor:not-allowed}',
+  js: ''
+},
+{
+  cat: 'Boutons', name: 'Boutons animés', desc: 'Reflet, remplissage, flèche, ondulation au clic, bordure dégradée, chargement.',
+  tags: ['HTML', 'CSS', 'JS', 'Animation'], h: 280,
+  html: `<div class="btn-set">
+  <button class="a shine">Reflet</button>
+  <button class="a fill"><span>Remplissage</span></button>
+  <button class="a arrow">Flèche <i>→</i></button>
+  <button class="a ripple">Ondulation</button>
+  <button class="a grad"><span>Bordure dégradée</span></button>
+  <button class="a load">Envoyer</button>
+</div>`,
+  css: '.btn-set{min-height:100vh;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:center;padding:2rem}.a{position:relative;overflow:hidden;font:inherit;font-weight:600;padding:.8rem 1.5rem;border-radius:10px;border:0;cursor:pointer;background:#111;color:#fff}.shine::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}.shine:hover::after{left:125%}.fill{background:transparent;color:#6d5dfc;box-shadow:inset 0 0 0 2px #6d5dfc;transition:color .35s}.fill::before{content:"";position:absolute;inset:0;background:#6d5dfc;transform:scaleX(0);transform-origin:left;transition:transform .35s}.fill span{position:relative}.fill:hover{color:#fff}.fill:hover::before{transform:scaleX(1)}.arrow i{display:inline-block;font-style:normal;transition:transform .25s}.arrow:hover i{transform:translateX(5px)}.ripple{background:#6d5dfc}.ripple .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rp .6s linear;pointer-events:none}@keyframes rp{to{transform:scale(4);opacity:0}}.grad{background:linear-gradient(90deg,#6d5dfc,#ec4899,#f59e0b);padding:2px;border-radius:12px}.grad span{display:block;background:#fff;color:#111;padding:.7rem 1.4rem;border-radius:10px;transition:.3s}.grad:hover span{background:transparent;color:#fff}.load.is-loading{color:transparent;pointer-events:none}.load.is-loading::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}',
+  js: `document.querySelector('.ripple').addEventListener('click', function (e) {
+  var r = this.getBoundingClientRect();
+  var s = Math.max(r.width, r.height);
+  var d = document.createElement('span');
+  d.className = 'rp';
+  d.style.width = d.style.height = s + 'px';
+  d.style.left = (e.clientX - r.left - s / 2) + 'px';
+  d.style.top = (e.clientY - r.top - s / 2) + 'px';
+  this.appendChild(d);
+  setTimeout(function () { d.remove(); }, 600);
+});
+
+var load = document.querySelector('.load');
+load.addEventListener('click', function () {
+  load.classList.add('is-loading');
+  setTimeout(function () {
+    load.classList.remove('is-loading');
+    load.textContent = 'Envoyé ✓';
+  }, 1500);
+});`
+},
+
+/* ========================== FORMULAIRES ========================== */
+{
+  cat: 'Formulaires', name: 'Formulaire de connexion', desc: 'Connexion sociale, séparateur, afficher/cacher le mot de passe.',
+  tags: ['HTML', 'CSS', 'JS', 'Auth'], h: 580,
+  html: `<div class="center">
+  <form class="login" novalidate>
+    <h2>Lorem ipsum</h2>
+    <p class="sub">Dolor sit amet, connectez-vous.</p>
+    <button type="button" class="social">Continuer avec Lorem</button>
+    <div class="sep">ou</div>
+    <label>Email
+      <input type="email" placeholder="nom@exemple.com" required>
+    </label>
+    <label>Mot de passe
+      <span class="pw">
+        <input type="password" placeholder="••••••••" required>
+        <button type="button" class="eye">Voir</button>
+      </span>
+    </label>
+    <div class="row">
+      <label class="chk"><input type="checkbox"> Se souvenir</label>
+      <a href="#">Oublié ?</a>
+    </div>
+    <button class="submit">Se connecter</button>
+    <p class="foot">Pas de compte ? <a href="#">Inscription</a></p>
+  </form>
+</div>`,
+  css: CENTER + '.login{width:min(380px,100%);background:#fff;padding:2rem;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.08)}.login h2{margin:0}.sub{color:#6b7280;margin:.2rem 0 1.4rem;font-size:.92rem}.social{width:100%;padding:.75rem;border:1.5px solid #e5e7eb;background:#fff;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}.social:hover{background:#f9fafb}.sep{display:flex;align-items:center;gap:.8rem;color:#9ca3af;font-size:.8rem;margin:1.2rem 0}.sep::before,.sep::after{content:"";flex:1;height:1px;background:#e5e7eb}.login label{display:block;font-size:.85rem;font-weight:600;margin-bottom:1rem}.pw{position:relative;display:block}.login input[type=email],.login input[type=password],.login input[type=text]{display:block;width:100%;margin-top:.35rem;padding:.75rem .9rem;border:1.5px solid #e5e7eb;border-radius:10px;font:inherit}.login input:focus{outline:none;border-color:#6d5dfc;box-shadow:0 0 0 4px rgba(109,93,252,.15)}.eye{position:absolute;right:.6rem;bottom:.7rem;border:0;background:none;color:#6d5dfc;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}.row{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;margin-bottom:1.2rem}.login .row .chk{margin:0;font-weight:500;display:flex;gap:.4rem;align-items:center}.row a,.foot a{color:#6d5dfc;text-decoration:none;font-weight:600}.submit{width:100%;padding:.85rem;border:0;border-radius:10px;background:#6d5dfc;color:#fff;font:inherit;font-weight:600;cursor:pointer}.foot{text-align:center;font-size:.85rem;color:#6b7280;margin:1.2rem 0 0}',
+  js: `var eye = document.querySelector('.eye');
+var pw = document.querySelector('.pw input');
+eye.addEventListener('click', function () {
+  var hidden = pw.type === 'password';
+  pw.type = hidden ? 'text' : 'password';
+  eye.textContent = hidden ? 'Cacher' : 'Voir';
+});
+document.querySelector('.login').addEventListener('submit', function (e) { e.preventDefault(); });`
+},
+{
+  cat: 'Formulaires', name: 'Champs à label flottant', desc: 'Le label remonte quand on clique ou écrit. 100 % CSS.',
+  tags: ['HTML', 'CSS', 'Sans JS'], h: 380,
+  html: `<div class="center">
+  <form class="fl">
+    <div class="f">
+      <input id="f1" placeholder=" " required>
+      <label for="f1">Lorem ipsum</label>
+    </div>
+    <div class="f">
+      <input id="f2" type="email" placeholder=" " required>
+      <label for="f2">Email</label>
+    </div>
+    <div class="f">
+      <textarea id="f3" placeholder=" " rows="3"></textarea>
+      <label for="f3">Message</label>
+    </div>
+  </form>
+</div>`,
+  css: CENTER + '.fl{width:min(380px,100%);display:grid;gap:1.1rem}.f{position:relative}.f input,.f textarea{width:100%;padding:1.35rem 1rem .5rem;border:1.5px solid #d1d5db;border-radius:12px;font:inherit;background:#fff;resize:vertical;transition:border-color .2s}.f label{position:absolute;left:1rem;top:.95rem;color:#9ca3af;pointer-events:none;transition:.2s;transform-origin:left}.f input:focus,.f textarea:focus{outline:none;border-color:#6d5dfc}.f input:focus+label,.f input:not(:placeholder-shown)+label,.f textarea:focus+label,.f textarea:not(:placeholder-shown)+label{transform:translateY(-.6rem) scale(.78);color:#6d5dfc}',
+  js: ''
+},
+{
+  cat: 'Formulaires', name: 'Interrupteurs, cases et boutons radio', desc: 'Contrôles personnalisés, accessibles au clavier.',
+  tags: ['HTML', 'CSS', 'Sans JS'], h: 360,
+  html: `<div class="center">
+  <div class="opts">
+    <label class="tg"><input type="checkbox" checked><span class="track"></span>Lorem ipsum activé</label>
+    <label class="tg"><input type="checkbox"><span class="track"></span>Dolor sit amet</label>
+    <label class="ck"><input type="checkbox" checked><span class="box"></span>Consectetur adipiscing</label>
+    <label class="ck"><input type="checkbox"><span class="box"></span>Sed do eiusmod</label>
+    <div class="radios">
+      <label class="rd"><input type="radio" name="r" checked><span></span>Lorem</label>
+      <label class="rd"><input type="radio" name="r"><span></span>Ipsum</label>
+      <label class="rd"><input type="radio" name="r"><span></span>Dolor</label>
+    </div>
+  </div>
+</div>`,
+  css: CENTER + '.opts{display:grid;gap:1rem;background:#fff;padding:1.8rem;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.06)}.opts input{position:absolute;opacity:0;pointer-events:none}.tg,.ck,.rd{display:flex;align-items:center;gap:.7rem;cursor:pointer;font-weight:500;position:relative}.track{width:44px;height:24px;border-radius:999px;background:#d1d5db;position:relative;transition:.25s;flex-shrink:0}.track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.tg input:checked+.track{background:#6d5dfc}.tg input:checked+.track::after{left:23px}.box{width:22px;height:22px;border:2px solid #d1d5db;border-radius:6px;display:grid;place-items:center;transition:.2s;flex-shrink:0}.box::after{content:"✓";color:#fff;font-size:.8rem;font-weight:700;transform:scale(0);transition:.2s}.ck input:checked+.box{background:#6d5dfc;border-color:#6d5dfc}.ck input:checked+.box::after{transform:scale(1)}.radios{display:flex;gap:1.2rem;flex-wrap:wrap}.rd span{width:20px;height:20px;border:2px solid #d1d5db;border-radius:50%;position:relative;transition:.2s}.rd span::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#6d5dfc;transform:scale(0);transition:.2s}.rd input:checked+span{border-color:#6d5dfc}.rd input:checked+span::after{transform:scale(1)}.opts input:focus-visible+span{box-shadow:0 0 0 3px rgba(109,93,252,.3)}',
+  js: ''
+},
+
+/* ===================== ACCORDÉONS & ONGLETS ====================== */
+{
+  cat: 'Accordéons & onglets', name: 'Accordéon (FAQ)', desc: 'Basé sur <details>, un seul élément ouvert à la fois.',
+  tags: ['HTML', 'CSS', 'JS', 'Accessible'], h: 420,
+  html: `<div class="acc-wrap">
+  <div class="acc">
+${['Lorem ipsum dolor sit amet ?', 'Consectetur adipiscing elit ?', 'Sed do eiusmod tempor ?', 'Ut labore et dolore magna ?'].map((q, i) => `    <details class="acc__item"${i === 0 ? ' open' : ''}>
+      <summary>${q}</summary>
+      <div class="acc__body"><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div>
+    </details>`).join('\n')}
+  </div>
+</div>`,
+  css: '.acc-wrap{padding:2rem;display:flex;justify-content:center}.acc{width:min(620px,100%);display:grid;gap:.7rem}.acc__item{background:#fff;border-radius:12px;border:1px solid #e5e7eb;overflow:hidden;transition:box-shadow .25s,border-color .25s}.acc__item[open]{border-color:#c4b5fd;box-shadow:0 8px 24px rgba(109,93,252,.1)}.acc summary{list-style:none;cursor:pointer;padding:1.1rem 1.3rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:1rem}.acc summary::-webkit-details-marker{display:none}.acc summary::after{content:"+";font-size:1.3rem;color:#6d5dfc;transition:transform .25s}.acc__item[open] summary::after{transform:rotate(45deg)}.acc__body{padding:0 1.3rem 1.1rem;color:#6b7280}.acc__body p{margin:0}',
+  js: `var items = document.querySelectorAll('.acc__item');
+items.forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    if (d.open) items.forEach(function (o) { if (o !== d) o.open = false; });
+  });
+});`
+},
+{
+  cat: 'Accordéons & onglets', name: 'Onglets avec indicateur glissant', desc: 'L\u2019indicateur se déplace sous l\u2019onglet actif, contenu en fondu.',
+  tags: ['HTML', 'CSS', 'JS'], h: 340,
+  html: `<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tabs__list" role="tablist">
+      <button role="tab" class="active" data-tab="t1">Lorem</button>
+      <button role="tab" data-tab="t2">Ipsum</button>
+      <button role="tab" data-tab="t3">Dolor</button>
+      <span class="tabs__ind"></span>
+    </div>
+    <div class="tabs__panel active" id="t1"><h3>Lorem ipsum</h3><p>Dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div>
+    <div class="tabs__panel" id="t2"><h3>Ipsum dolor</h3><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p></div>
+    <div class="tabs__panel" id="t3"><h3>Dolor sit</h3><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
+  </div>
+</div>`,
+  css: '.tabs-wrap{padding:2rem;display:flex;justify-content:center}.tabs{width:min(620px,100%);background:#fff;border-radius:16px;padding:1.2rem;box-shadow:0 10px 30px rgba(0,0,0,.06)}.tabs__list{position:relative;display:flex;background:#f3f4f6;border-radius:10px;padding:4px}.tabs__list button{flex:1;position:relative;z-index:1;border:0;background:none;padding:.6rem;font:inherit;font-weight:600;color:#6b7280;cursor:pointer;transition:color .25s}.tabs__list button.active{color:#111}.tabs__ind{position:absolute;top:4px;bottom:4px;left:0;background:#fff;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:transform .3s,width .3s}.tabs__panel{display:none;padding:1.3rem .4rem .4rem;animation:fade .35s}.tabs__panel.active{display:block}.tabs__panel h3{margin:0 0 .5rem}.tabs__panel p{margin:0;color:#6b7280}@keyframes fade{from{opacity:0;transform:translateY(6px)}}',
+  js: `var btns = document.querySelectorAll('.tabs__list button');
+var ind = document.querySelector('.tabs__ind');
+
+function move(b) {
+  ind.style.width = b.offsetWidth + 'px';
+  ind.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+}
+btns.forEach(function (b) {
+  b.addEventListener('click', function () {
+    btns.forEach(function (x) { x.classList.remove('active'); });
+    document.querySelectorAll('.tabs__panel').forEach(function (p) { p.classList.remove('active'); });
+    b.classList.add('active');
+    document.getElementById(b.dataset.tab).classList.add('active');
+    move(b);
+  });
+});
+move(document.querySelector('.tabs__list .active'));
+window.addEventListener('resize', function () { move(document.querySelector('.tabs__list .active')); });`
+},
+
+/* =========================== CARROUSELS ========================== */
+{
+  cat: 'Carrousels', name: 'Slider plein écran', desc: 'Défilement auto, flèches, points, légende sur chaque slide.',
+  tags: ['HTML', 'CSS', 'JS'], h: 500,
+  html: `<div class="sl">
+  <div class="sl__track">
+${[250, 330, 180, 30].map((h, i) => `    <div class="sl__slide ph" style="--h:${h}">
+      <div class="sl__cap"><span>0${i + 1} / 04</span><h3>Lorem ipsum dolor</h3><p>Sit amet consectetur adipiscing elit.</p></div>
+    </div>`).join('\n')}
+  </div>
+  <button class="sl__btn sl__prev" aria-label="Précédent">‹</button>
+  <button class="sl__btn sl__next" aria-label="Suivant">›</button>
+  <div class="sl__dots"></div>
+</div>`,
+  css: PH + '.sl{position:relative;margin:1.5rem;border-radius:18px;overflow:hidden;aspect-ratio:16/8}.sl__track{display:flex;height:100%;transition:transform .6s cubic-bezier(.65,0,.35,1)}.sl__slide{flex:0 0 100%;display:flex;align-items:flex-end;padding:2rem;color:#fff}.sl__cap span{font-size:.8rem;opacity:.8}.sl__cap h3{margin:.3rem 0;font-size:clamp(1.3rem,3vw,2rem)}.sl__cap p{margin:0;opacity:.9}.sl__btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}.sl__prev{left:1rem}.sl__next{right:1rem}.sl__dots{position:absolute;bottom:1.2rem;right:1.5rem;display:flex;gap:.4rem}.sl__dots button{width:8px;height:8px;border-radius:999px;border:0;background:rgba(255,255,255,.5);cursor:pointer;transition:.3s;padding:0}.sl__dots button.on{width:24px;background:#fff}@media(max-width:600px){.sl{aspect-ratio:4/5}}',
+  js: `var track = document.querySelector('.sl__track');
+var n = track.children.length;
+var dots = document.querySelector('.sl__dots');
+var i = 0, timer;
+
+for (var k = 0; k < n; k++) {
+  var d = document.createElement('button');
+  d.setAttribute('aria-label', 'Slide ' + (k + 1));
+  d.addEventListener('click', go.bind(null, k));
+  dots.appendChild(d);
+}
+function go(x) {
+  i = (x + n) % n;
+  track.style.transform = 'translateX(-' + i * 100 + '%)';
+  [].forEach.call(dots.children, function (d, j) { d.classList.toggle('on', j === i); });
+  clearInterval(timer);
+  timer = setInterval(function () { go(i + 1); }, 5000);
+}
+document.querySelector('.sl__prev').addEventListener('click', function () { go(i - 1); });
+document.querySelector('.sl__next').addEventListener('click', function () { go(i + 1); });
+go(0);`
+},
+
+/* ======================= ALERTES & LOADERS ======================= */
+{
+  cat: 'Alertes & loaders', name: 'Alertes', desc: 'Succès, attention, erreur, info, avec bouton pour fermer.',
+  tags: ['HTML', 'CSS', 'JS'], h: 400,
+  html: `<div class="alerts">
+  <div class="al al--ok"><span class="al__i">✓</span><div><strong>Lorem ipsum réussi</strong><p>Dolor sit amet consectetur adipiscing.</p></div><button class="al__x" aria-label="Fermer">×</button></div>
+  <div class="al al--warn"><span class="al__i">!</span><div><strong>Attention lorem</strong><p>Sed do eiusmod tempor incididunt.</p></div><button class="al__x" aria-label="Fermer">×</button></div>
+  <div class="al al--err"><span class="al__i">×</span><div><strong>Erreur ipsum</strong><p>Ut labore et dolore magna aliqua.</p></div><button class="al__x" aria-label="Fermer">×</button></div>
+  <div class="al al--info"><span class="al__i">i</span><div><strong>Info dolor</strong><p>Ut enim ad minim veniam quis nostrud.</p></div><button class="al__x" aria-label="Fermer">×</button></div>
+</div>`,
+  css: '.alerts{padding:2rem;display:grid;gap:.8rem;max-width:620px;margin:0 auto}.al{display:flex;gap:.9rem;align-items:flex-start;padding:1rem 1.1rem;border-radius:12px;border:1px solid;transition:.3s}.al.gone{opacity:0;transform:translateX(20px)}.al__i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0}.al div{flex:1}.al strong{display:block;font-size:.95rem}.al p{margin:.1rem 0 0;font-size:.88rem;opacity:.85}.al__x{border:0;background:none;font-size:1.3rem;cursor:pointer;opacity:.5;color:inherit;line-height:1}.al__x:hover{opacity:1}.al--ok{background:#f0fdf4;border-color:#bbf7d0;color:#14532d}.al--ok .al__i{background:#16a34a}.al--warn{background:#fffbeb;border-color:#fde68a;color:#78350f}.al--warn .al__i{background:#f59e0b}.al--err{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}.al--err .al__i{background:#dc2626}.al--info{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}.al--info .al__i{background:#2563eb}',
+  js: `document.querySelectorAll('.al__x').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var a = b.closest('.al');
+    a.classList.add('gone');
+    setTimeout(function () { a.remove(); }, 300);
+  });
+});`
+},
+{
+  cat: 'Alertes & loaders', name: 'Loaders', desc: 'Spinner, points, barres, pulse, anneau et skeleton. 100 % CSS.',
+  tags: ['HTML', 'CSS', 'Animation', 'Sans JS'], h: 300,
+  html: `<div class="loaders">
+  <div class="ld"><div class="spin"></div><small>Spinner</small></div>
+  <div class="ld"><div class="dots"><i></i><i></i><i></i></div><small>Points</small></div>
+  <div class="ld"><div class="bars"><i></i><i></i><i></i><i></i></div><small>Barres</small></div>
+  <div class="ld"><div class="pulse"></div><small>Pulse</small></div>
+  <div class="ld"><div class="ring"></div><small>Anneau</small></div>
+  <div class="ld"><div class="skel"><span></span><span></span><span></span></div><small>Skeleton</small></div>
+</div>`,
+  css: '.loaders{min-height:100vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1rem;align-content:center;padding:2rem}.ld{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;background:#fff;padding:1.5rem 1rem;border-radius:14px;min-height:120px}.ld small{color:#9ca3af}.spin{width:36px;height:36px;border:4px solid #ede9fe;border-top-color:#6d5dfc;border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.dots{display:flex;gap:6px;height:36px;align-items:center}.dots i{width:10px;height:10px;border-radius:50%;background:#6d5dfc;animation:bo 1s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes bo{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}.bars{display:flex;gap:4px;height:36px;align-items:center}.bars i{width:5px;height:100%;background:#6d5dfc;border-radius:3px;animation:br 1s infinite ease-in-out}.bars i:nth-child(2){animation-delay:.1s}.bars i:nth-child(3){animation-delay:.2s}.bars i:nth-child(4){animation-delay:.3s}@keyframes br{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}.pulse{width:36px;height:36px;border-radius:50%;background:#6d5dfc;animation:pu 1.2s infinite}@keyframes pu{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.2);opacity:0}}.ring{width:36px;height:36px;border-radius:50%;background:conic-gradient(#6d5dfc,transparent);-webkit-mask:radial-gradient(circle,transparent 55%,#000 56%);mask:radial-gradient(circle,transparent 55%,#000 56%);animation:sp 1s linear infinite}.skel{width:100%;display:grid;gap:6px}.skel span{height:10px;border-radius:5px;background:linear-gradient(90deg,#eee 25%,#f7f7f7 50%,#eee 75%);background-size:200% 100%;animation:sk 1.2s infinite}.skel span:last-child{width:60%}@keyframes sk{to{background-position:-200% 0}}',
+  js: ''
+},
+{
+  cat: 'Alertes & loaders', name: 'Barres et cercles de progression', desc: 'Barres animées au chargement et jauges circulaires en SVG.',
+  tags: ['HTML', 'CSS', 'SVG', 'Sans JS'], h: 400,
+  html: `<div class="prog">
+  <div class="pg"><div class="pg__top"><span>Lorem ipsum</span><span>75%</span></div><div class="pg__bar"><div style="--v:75%"></div></div></div>
+  <div class="pg"><div class="pg__top"><span>Dolor sit</span><span>48%</span></div><div class="pg__bar"><div style="--v:48%;--c:#ec4899"></div></div></div>
+  <div class="pg"><div class="pg__top"><span>Consectetur</span><span>90%</span></div><div class="pg__bar"><div style="--v:90%;--c:#16a34a"></div></div></div>
+  <div class="circles">
+${[[82, '#6d5dfc'], [64, '#ec4899'], [38, '#f59e0b']].map(([p, c]) => `    <div class="circle" style="--p:${p};--c:${c}">
+      <svg viewBox="0 0 100 100" width="90" height="90"><circle class="bg" cx="50" cy="50" r="40"/><circle class="fg" cx="50" cy="50" r="40"/></svg>
+      <span>${p}%</span>
+    </div>`).join('\n')}
+  </div>
+</div>`,
+  css: '.prog{padding:2rem;max-width:560px;margin:0 auto;display:grid;gap:1.3rem}.pg__top{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:.4rem}.pg__bar{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden}.pg__bar div{height:100%;width:var(--v);background:var(--c,#6d5dfc);border-radius:inherit;animation:grow 1.2s ease-out}@keyframes grow{from{width:0}}.circles{display:flex;gap:1.5rem;justify-content:center;margin-top:.5rem}.circle{position:relative;width:90px;height:90px}.circle svg{transform:rotate(-90deg)}.circle circle{fill:none;stroke-width:8}.circle .bg{stroke:#e5e7eb}.circle .fg{stroke:var(--c);stroke-linecap:round;stroke-dasharray:251.2px;stroke-dashoffset:calc(251.2px - 251.2px * var(--p) / 100);animation:dash 1.2s ease-out}@keyframes dash{from{stroke-dashoffset:251.2px}}.circle span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700}',
+  js: ''
+},
+
+/* ============================ SECTIONS =========================== */
+{
+  cat: 'Sections', name: 'Chiffres clés animés', desc: 'Compteurs qui montent jusqu\u2019à leur valeur.',
+  tags: ['HTML', 'CSS', 'JS'], h: 240,
+  html: `<section class="stats">
+  <div class="st"><strong data-to="1250">0</strong><span>Lorem ipsum</span></div>
+  <div class="st"><strong data-to="98" data-suf="%">0</strong><span>Dolor sit amet</span></div>
+  <div class="st"><strong data-to="340">0</strong><span>Consectetur</span></div>
+  <div class="st"><strong data-to="24" data-suf="/7">0</strong><span>Adipiscing</span></div>
+</section>`,
+  css: '.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;padding:2rem}.st{background:#fff;border-radius:16px;padding:1.6rem;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.05)}.st strong{display:block;font-size:2.4rem;font-weight:800;background:linear-gradient(90deg,#6d5dfc,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}.st span{color:#6b7280;font-size:.9rem}',
+  js: `/* Sur une vraie page : lance l animation avec un IntersectionObserver quand la section est visible */
+document.querySelectorAll('[data-to]').forEach(function (el) {
+  var to = +el.dataset.to, suf = el.dataset.suf || '', t0 = null;
+  function step(t) {
+    if (!t0) t0 = t;
+    var p = Math.min((t - t0) / 1500, 1);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('fr-FR') + suf;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+});`
+},
+{
+  cat: 'Sections', name: 'Timeline verticale', desc: 'Frise chronologique avec ligne dégradée.',
+  tags: ['HTML', 'CSS', 'Sans JS'], h: 460,
+  html: `<div class="tl">
+${['2021', '2022', '2024', '2026'].map(y => `  <div class="tl__item">
+    <span class="tl__dot"></span>
+    <time>${y}</time>
+    <h3>Lorem ipsum dolor</h3>
+    <p>Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+  </div>`).join('\n')}
+</div>`,
+  css: '.tl{position:relative;max-width:560px;margin:0 auto;padding:2rem 2rem 2rem 3.5rem}.tl::before{content:"";position:absolute;left:2rem;top:2.3rem;bottom:2.3rem;width:2px;background:linear-gradient(#6d5dfc,#ec4899)}.tl__item{position:relative;margin-bottom:1.8rem}.tl__item:last-child{margin-bottom:0}.tl__dot{position:absolute;left:calc(-1.5rem - 6px);top:.25rem;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #6d5dfc}.tl time{font-size:.8rem;font-weight:700;color:#6d5dfc}.tl h3{margin:.2rem 0 .3rem;font-size:1.1rem}.tl p{margin:0;color:#6b7280;font-size:.92rem}',
+  js: ''
+},
+
+/* ============================ FOOTERS ============================ */
+{
+  cat: 'Footers', name: 'Footer multi-colonnes', desc: 'Logo, newsletter, 3 colonnes de liens, réseaux sociaux.',
+  tags: ['HTML', 'CSS', 'Responsive', 'Sombre'], h: 420, bottom: true,
+  html: `<footer class="ft">
+  <div class="ft__grid">
+    <div class="ft__brand">
+      <a href="#" class="ft__logo">Lorem<span>.</span></a>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p>
+      <form class="ft__nl"><input type="email" placeholder="Votre email"><button>OK</button></form>
+    </div>
+${['Lorem', 'Ipsum', 'Dolor'].map(t => `    <div>
+      <h4>${t}</h4>
+      <ul><li><a href="#">Sit amet</a></li><li><a href="#">Consectetur</a></li><li><a href="#">Adipiscing</a></li><li><a href="#">Elit sed</a></li></ul>
+    </div>`).join('\n')}
+  </div>
+  <div class="ft__bottom">
+    <span>© 2026 Lorem Ipsum. Tous droits réservés.</span>
+    <div class="ft__soc"><a href="#" aria-label="Facebook">Fb</a><a href="#" aria-label="Instagram">Ig</a><a href="#" aria-label="LinkedIn">In</a></div>
+  </div>
+</footer>`,
+  css: '.ft{background:#0b0b12;color:#9ca3af;padding:3rem 2rem 1.5rem;font-size:.92rem}.ft__grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.5rem}.ft__logo{color:#fff;font-weight:800;font-size:1.4rem;text-decoration:none}.ft__logo span{color:#6d5dfc}.ft__brand p{margin:.8rem 0 1.2rem;max-width:280px}.ft__nl{display:flex;max-width:300px;background:#1a1a24;border-radius:10px;padding:4px}.ft__nl input{flex:1;background:none;border:0;color:#fff;padding:.5rem .8rem;font:inherit;outline:none;min-width:0}.ft__nl button{background:#6d5dfc;color:#fff;border:0;border-radius:7px;padding:.5rem .9rem;font-weight:600;cursor:pointer}.ft h4{color:#fff;margin:0 0 1rem;font-size:.95rem}.ft ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}.ft a{color:inherit;text-decoration:none;transition:color .2s}.ft ul a:hover{color:#fff}.ft__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid #1f1f2b;font-size:.85rem}.ft__soc{display:flex;gap:.5rem}.ft__soc a{width:34px;height:34px;border-radius:8px;background:#1a1a24;display:grid;place-items:center;font-size:.75rem;font-weight:700}.ft__soc a:hover{background:#6d5dfc;color:#fff}@media(max-width:700px){.ft__grid{grid-template-columns:1fr 1fr}.ft__brand{grid-column:1/-1}}',
+  js: ''
+},
+{
+  cat: 'Footers', name: 'Footer minimal', desc: 'Une seule ligne : logo, liens, copyright.',
+  tags: ['HTML', 'CSS'], h: 200, bottom: true,
+  html: `<footer class="fm">
+  <a href="#" class="fm__logo">◆ Lorem</a>
+  <nav>
+    <a href="#">Ipsum</a>
+    <a href="#">Dolor</a>
+    <a href="#">Sit amet</a>
+    <a href="#">Contact</a>
+  </nav>
+  <span>© 2026 Lorem</span>
+</footer>`,
+  css: '.fm{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 2rem;background:#fff;border-top:1px solid #e5e7eb;font-size:.9rem;color:#6b7280}.fm__logo{font-weight:800;color:#111;text-decoration:none}.fm nav{display:flex;gap:1.5rem;flex-wrap:wrap}.fm nav a{color:inherit;text-decoration:none;transition:color .2s}.fm nav a:hover{color:#6d5dfc}',
+  js: ''
+}
+];
+
+/* =====================================================================
+   MOTEUR DE LA PAGE
+   ===================================================================== */
+const $ = (s, c = document) => c.querySelector(s);
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+// Mise en forme du CSS minifié pour l'affichage
+function fmtCSS(css) {
+  let out = '', ind = 0, buf = '';
+  const pad = n => '  '.repeat(n);
+  for (const ch of css) {
+    if (ch === '{') { out += pad(ind) + buf.trim() + ' {\n'; ind++; buf = ''; }
+    else if (ch === '}') {
+      if (buf.trim()) out += buf.split(';').filter(s => s.trim()).map(s => pad(ind) + s.trim().replace(':', ': ') + ';').join('\n') + '\n';
+      ind--; out += pad(ind) + '}\n'; if (ind === 0) out += '\n'; buf = '';
+    } else buf += ch;
+  }
+  return out.trim();
+}
+
+// Coloration syntaxique légère
+function hl(code, lang) {
+  let s = esc(code);
+  if (lang === 'html') {
+    s = s.replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="t">$2</span>')
+         .replace(/([\w-:]+)=(&quot;[^&]*?&quot;)/g, '<span class="a">$1</span>=<span class="s">$2</span>');
+  } else if (lang === 'css') {
+    s = s.replace(/^(.*)\{$/gm, '<span class="t">$1</span>{')
+         .replace(/^(\s+)([\w-]+): (.*);$/gm, '$1<span class="a">$2</span>: <span class="s">$3</span>;');
+  } else {
+    s = s.replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="c">$1</span>')
+         .replace(/(&#39;[^\n]*?&#39;)/g, '<span class="s">$1</span>')
+         .replace(/\b(var|function|return|if|else|for|new|this|true|false|null)\b/g, '<span class="k">$1</span>');
+  }
+  return s;
+}
+
+// Page HTML complète d'un module (aperçu + copie)
+function buildDoc(m, pretty) {
+  const css = (pretty ? fmtCSS(BASE) + '\n\n' + fmtCSS(m.css) : BASE + (m.bottom ? BOTTOM : '') + m.css);
+  return '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + m.name + '</title>\n<style>\n' + css + '\n</style>\n</head>\n<body>\n' + m.html + '\n' + (m.js ? '<script>\n' + m.js + '\n</' + 'script>\n' : '') + '</body>\n</html>';
+}
+
+// Copier
+function copy(text) {
+  const done = () => { const t = $('#toast'); t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 1600); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fallback());
+  else fallback();
+  function fallback() { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = 0; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
+}
+
+const ICONS = {
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>',
+  desk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+  tab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+  mob: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+};
+
+// Lazy-load des aperçus
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const f = e.target;
+      f.srcdoc = buildDoc(MODULES[f.dataset.i], false);
+      io.unobserve(f);
+    }
+  });
+}, { rootMargin: '400px' });
+
+function card(m, i) {
+  const el = document.createElement('article');
+  el.className = 'mod';
+  el.innerHTML = `
+    <header class="mod__head">
+      <div>
+        <h3>${esc(m.name)}</h3>
+        <p>${esc(m.desc)}</p>
+        <div class="tags"><span class="tag cat">${esc(m.cat)}</span>${m.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      </div>
+      <div class="tools">
+        <div class="seg dev" title="Taille de l'aperçu">
+          <button class="on" data-w="100%" aria-label="Bureau">${ICONS.desk}</button>
+          <button data-w="768px" aria-label="Tablette">${ICONS.tab}</button>
+          <button data-w="375px" aria-label="Mobile">${ICONS.mob}</button>
+        </div>
+        <div class="seg view">
+          <button class="on" data-v="preview">${ICONS.eye}Aperçu</button>
+          <button data-v="code">${ICONS.code}Code</button>
+        </div>
+        <button class="btn-dark copy-all">${ICONS.copy}Copier la page</button>
+      </div>
+    </header>
+    <div class="stage"><div class="frame"><iframe data-i="${i}" title="Aperçu : ${esc(m.name)}" style="height:${m.h}px" loading="lazy"></iframe></div></div>
+    <div class="code" hidden>
+      <div class="code__bar">
+        <div class="code__tabs">
+          <button class="on" data-l="html">HTML</button>
+          <button data-l="css">CSS</button>
+          <button data-l="js" ${m.js ? '' : 'disabled title="Pas de JS pour ce module"'}>JS</button>
+        </div>
+        <button class="code__copy">Copier</button>
+      </div>
+      <pre><code></code></pre>
+    </div>`;
+
+  const src = { html: m.html, css: fmtCSS(m.css), js: m.js };
+  let lang = 'html';
+  const codeEl = $('code', el);
+  const render = () => { codeEl.innerHTML = hl(src[lang], lang); };
+
+  el.querySelectorAll('.view button').forEach(b => b.addEventListener('click', () => {
+    el.querySelectorAll('.view button').forEach(x => x.classList.toggle('on', x === b));
+    const code = b.dataset.v === 'code';
+    $('.code', el).hidden = !code;
+    $('.stage', el).hidden = code;
+    $('.dev', el).style.visibility = code ? 'hidden' : '';
+    if (code) render();
+  }));
+  el.querySelectorAll('.dev button').forEach(b => b.addEventListener('click', () => {
+    el.querySelectorAll('.dev button').forEach(x => x.classList.toggle('on', x === b));
+    $('.frame', el).style.width = b.dataset.w;
+  }));
+  el.querySelectorAll('.code__tabs button').forEach(b => b.addEventListener('click', () => {
+    if (b.disabled) return;
+    el.querySelectorAll('.code__tabs button').forEach(x => x.classList.toggle('on', x === b));
+    lang = b.dataset.l; render();
+  }));
+  $('.code__copy', el).addEventListener('click', () => copy(src[lang]));
+  $('.copy-all', el).addEventListener('click', () => copy(buildDoc(m, true)));
+
+  io.observe($('iframe', el));
+  return el;
+}
+
+// Catégories + filtre
+const cats = [...new Set(MODULES.map(m => m.cat))];
+let current = 'Tous';
+
+function renderCats() {
+  const ul = $('#cats');
+  ul.innerHTML = '';
+  ['Tous', ...cats].forEach(c => {
+    const n = c === 'Tous' ? MODULES.length : MODULES.filter(m => m.cat === c).length;
+    const li = document.createElement('li');
+    li.innerHTML = `<button class="${c === current ? 'on' : ''}">${esc(c)}<span class="n">${n}</span></button>`;
+    li.firstChild.addEventListener('click', () => { current = c; renderCats(); renderList(); window.scrollTo({ top: 0 }); });
+    ul.appendChild(li);
+  });
+}
+
+function renderList() {
+  const q = $('#q').value.trim().toLowerCase();
+  const list = $('#list');
+  list.innerHTML = '';
+  const items = MODULES.map((m, i) => [m, i]).filter(([m]) =>
+    (current === 'Tous' || m.cat === current) &&
+    (!q || [m.name, m.desc, m.cat, ...m.tags].join(' ').toLowerCase().includes(q)));
+
+  const t = current === 'Tous' ? 'Tous les modules' : current;
+  const w = t.split(' ');
+  const last = w.pop();
+  $('#title').innerHTML = (w.length ? esc(w.join(' ')) + ' ' : '') + '<span>' + esc(last) + '</span>';
+  $('#count').textContent = items.length + ' module' + (items.length > 1 ? 's' : '');
+
+  if (!items.length) { list.innerHTML = '<p class="empty">Aucun module ne correspond à ta recherche.</p>'; return; }
+
+  let lastCat = null;
+  items.forEach(([m, i]) => {
+    if (current === 'Tous' && m.cat !== lastCat) {
+      const h = document.createElement('h2');
+      h.className = 'group-title';
+      h.textContent = m.cat;
+      h.dataset.n = String(cats.indexOf(m.cat) + 1).padStart(2, '0');
+      list.appendChild(h);
+      lastCat = m.cat;
+    }
+    list.appendChild(card(m, i));
+  });
+}
+
+$('#q').addEventListener('input', renderList);
+renderCats();
+renderList();
+</script>
+</body>
+</html>
